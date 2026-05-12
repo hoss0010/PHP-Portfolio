@@ -1,0 +1,45 @@
+<?php
+
+namespace App;
+
+use App\Controllers\BlogController;
+use App\Controllers\BlogpostController;
+use App\Controllers\DashboardController;
+use App\Controllers\FaqController;
+use App\Controllers\HomeController;
+use App\Controllers\ProfileController;
+use Exception;
+use Framework\RouteProviderInterface;
+use Framework\Router;
+use Framework\ServiceContainer;
+
+class RouteProvider implements RouteProviderInterface
+{
+    /**
+     * @throws Exception
+     */
+    public function register(Router $router, ServiceContainer $container): void
+    {
+
+        $homeController = $container->get(HomeController::class);
+        $router->addRoute("GET", "/", [$homeController, "index"]);
+
+        $profileController = $container->get(ProfileController::class);
+        $router->addRoute("GET", "/profile", [$profileController, "profile"]);
+
+        $dashboardController = $container->get(DashboardController::class);
+        $router->addRoute("GET", "/dashboard", [$dashboardController, "dashboard"]);
+        $router->addRoute("GET", "/dashboard/create", [$dashboardController, "create"]);
+
+        $blogController = $container->get(BlogController::class);
+        $router->addRoute("GET", "/blog", [$blogController, "blog"]);
+        $router->addRoute("GET", "/blog/create", [$blogController, "create"]);
+
+        $faqController = $container->get(FaqController::class);
+        $router->addRoute("GET", "/faq", [$faqController, "faq"]);
+        $router->addRoute("GET", "/faq/create", [$faqController, "create"]);
+
+        $blogpostController = $container->get(BlogPostController::class);
+        $router->addRoute("GET", "/blogpost", [$blogpostController, "blogpost"]);
+    }
+}

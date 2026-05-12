@@ -1,0 +1,20 @@
+<?php
+
+namespace App\Controllers;
+
+use Framework\Response;
+use Framework\ResponseFactory;
+
+class ProfileController
+{
+    private ResponseFactory $responseFactory;
+
+    public function __construct(ResponseFactory $responseFactory)
+    {
+        $this->responseFactory = $responseFactory;
+    }
+    public function profile(): Response
+    {
+        return $this->responseFactory->view("profile.html.twig");
+    }
+}

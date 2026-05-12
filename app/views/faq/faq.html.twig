@@ -1,0 +1,61 @@
+{% extends "partials/base.html.twig" %}
+
+{% block title %}Portfolio Website | FAQ{% endblock %}
+
+{% block stylesheet %}
+    <link rel="stylesheet" href="/css/faq.css">
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet" href="/css/create-button.css">
+{% endblock %}
+
+{% block content %}
+
+    <nav>
+        <ul>
+            <li class="logo"><a href="#">Portfolio.</a></li>
+            <li><a href="/">Home</a></li>
+            <li><a href="/profile">Profile</a></li>
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/faq" class="active">FAQ</a></li>
+        </ul>
+    </nav>
+
+    <main class="faq-page">
+
+        <header class="faq-header">
+            <h1>Frequently Asked Questions</h1>
+            <p>Everything you need to know</p>
+        </header>
+
+        <div class="faq-container">
+
+            {% for info in faq %}
+                <div class="faq-item">
+                    <div class="faq-question">
+                        {{ info.question }}
+                        <span class="icon"></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>{{ info.answer }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+
+        </div>
+
+    </main>
+
+    <a href="/faq/create" class="create-btn">
+        <i class="fa-solid fa-plus"></i>
+    </a>
+
+    <script>
+        document.querySelectorAll(".faq-item").forEach((item) => {
+            item.addEventListener("click", () => {
+                item.classList.toggle("active");
+            });
+        });
+    </script>
+
+{% endblock %}

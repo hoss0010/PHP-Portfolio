@@ -1,0 +1,102 @@
+{% extends "partials/base.html.twig" %}
+
+{% block title %}Portfolio Website | Profile{% endblock %}
+
+{% block stylesheet %}
+    <link rel="stylesheet" href="/css/profile.css">
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+{% endblock %}
+
+{% block content %}
+
+    <nav>
+        <ul>
+            <li class="logo"><a href="#">Portfolio.</a></li>
+            <li><a href="/">Home</a></li>
+            <li><a href="/profile" class="active">Profile</a></li>
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/faq">FAQ</a></li>
+        </ul>
+    </nav>
+
+    <section class="profile">
+
+        <div class="profile-container">
+
+            <!-- LEFT TEXT -->
+            <div class="profile-text">
+
+                <h1>Shahadat Hossain</h1>
+                <h2>ICT Student • HZ University of Applied Sciences</h2>
+
+                <p>
+                    I am an ICT student at <strong>HZ University of Applied Sciences (Netherlands)</strong>,
+                    currently pursuing a Bachelor’s degree in Information and Communication Technology.
+                </p>
+
+                <p>
+                    During my first year, I built a strong foundation in
+                    <strong>HTML, CSS, JavaScript, and PHP</strong>. I enjoy creating web applications,
+                    solving problems, and learning modern development practices.
+                </p>
+
+                <p>
+                    My goal is to grow as a front-end developer and contribute to
+                    real-world software projects during my internship and future career.
+                </p>
+
+                <!-- SKILLS -->
+                <div class="skills">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JavaScript</span>
+                    <span>PHP</span>
+                </div>
+
+                <!-- SOCIAL -->
+                <div class="socials">
+                    <a href="https://github.com/hoss0010" target="_blank"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/shahadathossain103518/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="https://www.facebook.com/ShahadatHossain1151/" target="_blank"><i class="fa-brands fa-square-facebook"></i></a>
+                </div>
+
+            </div>
+
+            <!-- IMAGE -->
+            <div class="profile-image">
+                <img src="/picture/personal.jpg" alt="Profile Image">
+            </div>
+
+        </div>
+
+        <!-- FUTURE PROJECTS -->
+        <div class="projects">
+
+            <h2>Projects (In Progress)</h2>
+
+            <div class="project-grid">
+
+                <div class="project-card">
+                    <h3>Portfolio Website</h3>
+                    <p>Personal portfolio built with PHP, HTML, CSS, JavaScript.</p>
+                </div>
+
+                <div class="project-card">
+                    <h3>---</h3>
+                    <p>---</p>
+                </div>
+
+                <div class="project-card">
+                    <h3>---</h3>
+                    <p>---</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+{% endblock %}

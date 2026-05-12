@@ -1,0 +1,92 @@
+{% extends "partials/base.html.twig" %}
+
+{% block title %}Portfolio Website | Home{% endblock %}
+
+{% block stylesheet %}
+    <link rel= "stylesheet" href="/css/home.css">
+    <link rel= "stylesheet" href="/css/navbar.css">
+{% endblock %}
+
+
+{% block content %}
+    <nav>
+        <ul>
+            <li><a href="#" class="logo">Portfolio.</a></li>
+
+            <li><a href="/">Home</a></li>
+            <li><a href="/profile">Profile</a></li>
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/faq">FAQ</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="image">
+            <img
+                    id="logo"
+                    src="/picture/hz-university-of-applied-sciences.png"
+                    alt="HZ University Logo"
+            />
+            <img src="/picture/Hz.jpg" alt="HZ University of Applied Science Building" />
+        </div>
+
+        <section class="heading-1">
+            <h1>What made me decide to study ICT?</h1>
+            <p>
+                My interest in ICT began when I was in grade 9. At that time, I loved
+                playing games, which sparked my curiosity about how they were created.
+                This motivated me to start learning ICT and science, and I found the
+                subjects very engaging. Through the internet, I also discovered how
+                technology connects people across the world and provides access to
+                global knowledge, which deepened my interest further.
+            </p>
+            <p>
+                Over the next few years, I realized that ICT not only makes
+                communication and learning easier but also creates opportunities to
+                work remotely, just like in a traditional office. This flexibility
+                fascinated me. Later, I understood that it is possible to build a
+                career by developing games and software, while also earning a living
+                from home. To keep up with the modern world, I believe it is essential
+                to stay updated with ICT, and this realization further strengthened my
+                decision. With these motivations, I chose ICT as my program of study
+                and set my goal to become a software developer.
+            </p>
+        </section>
+
+        <section>
+            <h1>Why HZ University of Applied Science?</h1>
+            <p>
+                I chose HZ University because it focuses on both academic learning and
+                practical, hands-on experience. I believe this balance is very
+                important, as theoretical knowledge alone is not enough in today’s
+                world. The practical orientation of HZ University ensures that
+                students are well-prepared for real-life challenges in their careers,
+                which makes it the right place for me to pursue my studies.
+            </p>
+        </section>
+
+        <section class="links">
+            <h2>Additional Resources</h2>
+            <ul>
+                <li>
+                    <a href="https://hz.nl/en" target="_blank">Official Website</a>
+                </li>
+                <li>
+                    <a href="https://oer.hz.nl/" target="_blank">Course Information</a>
+                </li>
+                <li>
+                    <a href="https://community.hz.nl/en" target="_blank"
+                    >HZ Community</a
+                    >
+                </li>
+                <li>
+                    <a href="https://community.hz.nl/en/contact" target="_blank"
+                    >Contact</a
+                    >
+                </li>
+            </ul>
+        </section>
+    </main>
+
+{% endblock %}

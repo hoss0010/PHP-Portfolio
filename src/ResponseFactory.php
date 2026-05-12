@@ -1,0 +1,44 @@
+<?php
+
+namespace Framework;
+
+use Twig\Environment;
+use Twig\Extension\DebugExtension;
+use Twig\Loader\FilesystemLoader;
+
+class ResponseFactory
+{
+    private Environment $twig;
+
+    public function __construct(bool $debugMode, string $viewsPath)
+    {
+        $loader = new FilesystemLoader($viewsPath);
+        $this->twig = new Environment($loader, ['debug' => $debugMode]);
+        if ($debugMode) {
+            $this->twig->addExtension(new DebugExtension());
+        }
+    }
+    /**
+     * @param string $view
+     * @param array<mixed> $context
+     * @return Response
+     */
+    public function view(string $view, array $context = []): Response
+    {
+        try {
+            $content = $this->twig->render($view, $context);
+            return new Response($content, 200);
+        } catch (\Exception $e) {
+            return new Response($e->getMessage(), 500);
+        }
+    }
+    public function notFound(): Response
+    {
+        try {
+            $content = $this->twig->render('404.html.twig');
+            return new Response($content, 404);
+        } catch (\Exception $e) {
+            return new Response($e->getMessage(), 500);
+        }
+    }
+}

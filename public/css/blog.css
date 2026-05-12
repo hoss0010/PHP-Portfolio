@@ -1,0 +1,110 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0f0f12, #1a1a22);
+    color: #fff;
+}
+
+/* SECTIONS */
+#blog,
+#blog-1 {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+/* TITLE */
+.blog-heading h1 {
+    font-size: 48px;
+    font-weight: 700;
+    color: antiquewhite;
+    margin-bottom: 20px;
+}
+
+/* CONTAINERS */
+.blog-container,
+.blog-container-1 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* BLOG CARD */
+.blog-box,
+.blog-box-1 {
+    background: #15151b;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    transition: 0.3s ease;
+}
+
+.blog-box:hover,
+.blog-box-1:hover {
+    transform: translateY(-6px);
+}
+
+/* IMAGE */
+.blog-image img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* TEXT AREA */
+.blog-text {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+}
+
+/* META */
+.blog-text span {
+    color: #aaa;
+    font-size: 12px;
+}
+
+/* TITLE */
+.blog-text .blog-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: antiquewhite;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.blog-text .blog-title:hover {
+    color: #ffffff;
+}
+
+/* DESCRIPTION */
+.blog-text p {
+    font-size: 14px;
+    color: #bbb;
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* READ MORE */
+.blog-text a:last-child {
+    margin-top: auto;
+    color: antiquewhite;
+    font-size: 14px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.blog-text a:last-child:hover {
+    color: #fff;
+}

@@ -1,0 +1,94 @@
+{% extends "partials/base.html.twig" %}
+
+{% block title %}Portfolio Website | Dashboard{% endblock %}
+
+{% block stylesheet %}
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet" href="/css/create-button.css">
+{% endblock %}
+
+{% block content %}
+
+    <nav>
+        <ul>
+            <li class="logo"><a href="#">Portfolio.</a></li>
+            <li><a href="/">Home</a></li>
+            <li><a href="/profile">Profile</a></li>
+            <li><a href="/dashboard" class="active">Dashboard</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/faq">FAQ</a></li>
+        </ul>
+    </nav>
+
+    <main class="dashboard">
+
+        <header class="dashboard-header">
+            <h1>Dashboard</h1>
+            <p>Overview of your progress</p>
+        </header>
+
+        <!-- STATS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <h3>Total Credit</h3>
+                <p>240 EC</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Achieved</h3>
+                <p>12.5 EC</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Courses</h3>
+                <p>40</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Quarter</h3>
+                <p>4</p>
+            </div>
+
+        </section>
+
+        <!-- TABLE -->
+        <section class="table-section">
+
+            <div class="section-title">Grade Sheet</div>
+
+            <div class="table-card">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Semester</th>
+                        <th>Course</th>
+                        <th>Exam</th>
+                        <th>EC</th>
+                        <th>Status</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    {% for info in dashboard %}
+                        <tr>
+                            <td>{{ info.semester }}</td>
+                            <td>{{ info.course }}</td>
+                            <td>{{ info.exam }}</td>
+                            <td>{{ info.EC }}</td>
+                            <td>{{ info.grade }}</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <a href="/dashboard/create" class="create-btn">
+        <i class="fa-solid fa-plus"></i>
+    </a>
+{% endblock %}

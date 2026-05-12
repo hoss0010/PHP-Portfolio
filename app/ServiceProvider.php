@@ -1,0 +1,55 @@
+<?php
+
+namespace App;
+
+use App\Controllers\BlogController;
+use App\Controllers\BlogpostController;
+use App\Controllers\DashboardController;
+use App\Controllers\FaqController;
+use App\Controllers\HomeController;
+use App\Controllers\ProfileController;
+use App\Repositories\DashboardRepository;
+use App\Repositories\DashboardRepositoryInterface;
+use App\Repositories\FaqRepository;
+use App\Repositories\FaqRepositoryInterface;
+use Exception;
+use Framework\Database;
+use Framework\ResponseFactory;
+use Framework\ServiceContainer;
+use Framework\ServiceProviderInterface;
+
+class ServiceProvider implements ServiceProviderInterface
+{
+    /**
+     * @throws Exception
+     */
+    public function register(ServiceContainer $container): void
+    {
+        $responseFactory = $container->get(ResponseFactory::class);
+        $database = $container->get(Database::class);
+
+        $dashboardRepository = new DashboardRepository($database);
+        $container->set(DashboardRepositoryInterface::class, $dashboardRepository);
+
+        $faqRepository = new FaqRepository($database);
+        $container->set(FaqRepositoryInterface::class, $faqRepository);
+
+        $homeController = new HomeController($responseFactory);
+        $container->set(HomeController::class, $homeController);
+
+        $profileController = new ProfileController($responseFactory);
+        $container->set(ProfileController::class, $profileController);
+
+        $dashboardController = new DashboardController($responseFactory, $dashboardRepository);
+        $container->set(DashboardController::class, $dashboardController);
+
+        $blogController = new BlogController($responseFactory);
+        $container->set(BlogController::class, $blogController);
+
+        $blogpostController = new BlogpostController($responseFactory);
+        $container->set(BlogpostController::class, $blogpostController);
+
+        $faqController = new FaqController($responseFactory, $faqRepository);
+        $container->set(FaqController::class, $faqController);
+    }
+}
