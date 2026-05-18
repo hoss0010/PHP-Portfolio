@@ -48,6 +48,12 @@ class DashboardController
     }
     public function show(Request $request): Response
     {
-        return $this->responseFactory->view("/dashboard/show.html.twig");
+        $dashboardId = (int)$request->get('id');
+        $dashboard = $this->dashboardRepository->find($dashboardId);
+
+        if ($dashboard === null) {
+            return $this->responseFactory->notFound();
+        }
+        return $this->responseFactory->view("/dashboard/show.html.twig", ["dashboard" => $dashboard]);
     }
 }

@@ -24,6 +24,15 @@ class DashboardRepository implements DashboardRepositoryInterface
         }
         return $dashboardinfo;
     }
+    public function find(int $id): ?Dashboard
+    {
+        $stmt = $this->database->run("SELECT * FROM dashboard WHERE id = :id", ["id" => $id])->fetch();
+        if (!$stmt) {
+            return null;
+        }
+        $dashboard = $this->fromDbRow($stmt);
+        return $dashboard;
+    }
     public function insert(Dashboard $dashboard): Dashboard|null
     {
         $stmt = $this->database->run(
