@@ -10,7 +10,7 @@
 
 {% block content %}
 
-<nav class="navbar">
+<nav>
     <ul>
         <li class="logo"><a href="#">Portfolio.</a></li>
         <li><a href="/">Home</a></li>
@@ -20,4 +20,32 @@
         <li><a href="/faq" class="active">FAQ</a></li>
     </ul>
 </nav>
+    <div class="d-flex justify-content-center align-items-center min-vh-100">
+        <div class="w-100" style="max-width: 700px;">
+            <form method="POST" action="/faq">
+                <div class="row mb-3 align-items-center">
+                    <label for="question" class="col-sm-2 col-form-label">Question</label>
+                    <div class="col-sm-10">
+                        <input type="text" name="question" id="question" class="form-control" placeholder="Enter Question" value="{{ faq.question }}">
+                        {% if errors.question %}<div class="invalid-feedback d-block">{{ errors.question }}</div>{% endif %}
+                    </div>
+                </div>
+
+                <div class="row mb-3 align-items-center">
+                    <label for="answer" class="col-sm-2 col-form-label">Answer</label>
+                    <div class="col-sm-10">
+                        <textarea type="text" name="answer" id="answer" class="form-control" rows="4" placeholder="Enter your answer"></textarea>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-10 offset-sm-2">
+                        <button type="submit" class="btn btn-primary">
+                            Submit
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
 {% endblock %}

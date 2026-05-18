@@ -115,3 +115,11 @@ tbody tr {
 tbody tr:hover {
     background: #1f1f28;
 }
+/* Hide Edit Mood By Default */
+.edit-column {
+    display: none;
+}
+
+body.edit-mode .edit-column {
+    display: table-cell;
+}

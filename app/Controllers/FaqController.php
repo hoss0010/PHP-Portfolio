@@ -2,8 +2,10 @@
 
 namespace App\Controllers;
 
+use App\models\Faq;
 use App\Repositories\FaqRepositoryInterface;
 use Framework\Response;
+use Framework\Request;
 use Framework\ResponseFactory;
 
 class FaqController
@@ -13,7 +15,7 @@ class FaqController
 
     public function __construct(
         ResponseFactory $responseFactory,
-        FaqRepositoryInterface $faqRepository
+        FaqRepositoryInterface $faqRepository,
     ) {
         $this->responseFactory = $responseFactory;
         $this->faqRepository = $faqRepository;
@@ -26,5 +28,69 @@ class FaqController
     public function create(): Response
     {
         return $this->responseFactory->view("/faq/create.html.twig");
+    }
+    public function store(Request $request): Response
+    {
+        $question = $request->get("question");
+        $answer = $request->get("answer");
+
+        $errors = [];
+        if ($question === null || trim($question) === '') {
+            $errors['question'] = "Question is required.";
+            $question = null;
+        }
+
+        $faq = new Faq();
+        $faq->question = $question;
+        $faq->answer = $answer;
+
+        if (!empty($errors)) {
+            return $this->responseFactory->view("faq/create.html.twig", ["errors" => $errors, "faq" => $faq]);
+        }
+        $faq = $this->faqRepository->insert($faq);
+
+        if ($faq === null) {
+            return $this->responseFactory->internalError();
+        }
+
+        return $this->responseFactory->redirect("/faq");
+    }
+    public function show(Request $request): Response
+    {
+        $faqId = (int)$request->get('id');
+        $faq = $this->faqRepository->find($faqId);
+
+        if ($faq === null) {
+            return $this->responseFactory->notFound();
+        }
+
+        return $this->responseFactory->view("faq/show.html.twig", ["faq" => $faq]);
+    }
+    public function update(Request $request): Response
+    {
+        $faqId = (int)$request->get('id');
+        $faq = $this->faqRepository->find($faqId);
+        if ($faq === null) {
+            return $this->responseFactory->notFound();
+        }
+
+        $faq->question = $request->get("question") ?: $faq->question;
+        $faq->answer = $request->get("answer") ?: $faq->answer;
+
+        $faqUpdate = $this->faqRepository->update($faq);
+        if ($faqUpdate === null) {
+            return $this->responseFactory->internalError();
+        }
+        return $this->responseFactory->redirect("/faq");
+    }
+    public function delete(Request $request): Response
+    {
+        $faqId = (int)$request->get('id');
+        $faq = $this->faqRepository->find($faqId);
+        if ($faq === null) {
+            return $this->responseFactory->notFound();
+        }
+        $this->faqRepository->delete($faq);
+        return $this->responseFactory->redirect("/faq");
     }
 }

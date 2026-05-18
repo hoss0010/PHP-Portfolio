@@ -67,17 +67,26 @@
                         <th>Exam</th>
                         <th>EC</th>
                         <th>Status</th>
+                        <th class="edit-column">Edit</th>
                     </tr>
                     </thead>
 
                     <tbody>
                     {% for info in dashboard %}
                         <tr>
+
                             <td>{{ info.semester }}</td>
                             <td>{{ info.course }}</td>
                             <td>{{ info.exam }}</td>
                             <td>{{ info.EC }}</td>
                             <td>{{ info.grade }}</td>
+
+                            <td class="edit-column">
+                                <a href="/dashboard/{{ info.id }}/edit" class="dashboard-edit-btn">
+                                    <i class="fa-solid fa-pen"></i>
+                                </a>
+                            </td>
+
                         </tr>
                     {% endfor %}
                     </tbody>
@@ -91,4 +100,23 @@
     <a href="/dashboard/create" class="create-btn">
         <i class="fa-solid fa-plus"></i>
     </a>
+    <a href="/dashboard/edit" class="edit-btn" id="toggleEdit">
+        <i class="fa-solid fa-pen"></i>
+    </a>
+
+    <script>
+        const toggleBtn = document.getElementById("toggleEdit");
+
+        toggleBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+
+            document.body.classList.toggle("edit-mode");
+
+            if (document.body.classList.contains("edit-mode")) {
+                toggleBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+            } else {
+                toggleBtn.innerHTML = '<i class="fa-solid fa-pen"></i>';
+            }
+        });
+    </script>
 {% endblock %}

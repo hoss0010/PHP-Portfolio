@@ -31,14 +31,23 @@
         <div class="faq-container">
 
             {% for info in faq %}
-                <div class="faq-item">
-                    <div class="faq-question">
-                        {{ info.question }}
-                        <span class="icon"></span>
+                <div class="faq-row">
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            {{ info.question }}
+                            <span class="icon"></span>
+                        </div>
+
+                        <div class="faq-answer">
+                            <p>{{ info.answer }}</p>
+                        </div>
                     </div>
-                    <div class="faq-answer">
-                        <p>{{ info.answer }}</p>
-                    </div>
+
+                    <a href="/faq/{{ info.id }}/edit" class="faq-edit-btn">
+                        <i class="fa-solid fa-pen"></i>
+                    </a>
+
                 </div>
             {% endfor %}
 
@@ -49,8 +58,25 @@
     <a href="/faq/create" class="create-btn">
         <i class="fa-solid fa-plus"></i>
     </a>
+    <a href="/faq/edit" class="edit-btn" id="toggleEdit">
+        <i class="fa-solid fa-pen"></i>
+    </a>
 
     <script>
+        const toggleBtn = document.getElementById("toggleEdit");
+
+        toggleBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+
+            document.body.classList.toggle("edit-mode");
+
+            if (document.body.classList.contains("edit-mode")) {
+                toggleBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+            } else {
+                toggleBtn.innerHTML = '<i class="fa-solid fa-pen"></i>';
+            }
+        });
+
         document.querySelectorAll(".faq-item").forEach((item) => {
             item.addEventListener("click", () => {
                 item.classList.toggle("active");

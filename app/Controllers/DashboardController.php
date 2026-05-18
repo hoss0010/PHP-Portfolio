@@ -46,4 +46,8 @@ class DashboardController
 
         return $this->responseFactory->view("/dashboard/dashboard.html.twig", ["dashboard" => $dashboard]);
     }
+    public function show(Request $request): Response
+    {
+        return $this->responseFactory->view("/dashboard/show.html.twig");
+    }
 }

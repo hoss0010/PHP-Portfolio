@@ -2,7 +2,6 @@
 
 namespace Framework;
 
-use phpDocumentor\Reflection\Types\Callable_;
 
 class Route
 {
@@ -10,6 +9,8 @@ class Route
     public string $path;
     /** @var callable */
     public $callback;
+    /** @var string[] */
+    public array $routeParameters;
     public function __construct(string $method, string $path, callable $callback)
     {
         $this->method = $method;
@@ -18,6 +19,15 @@ class Route
     }
     public function matches(string $method, string $path): bool
     {
-        return $this->method === $method && $this->path === $path;
+        if ($method !== $this->method) {
+            return false;
+        }
+
+        if (preg_match(';^' . $this->path . '/?$;', $path, $matches)) {
+            $this->routeParameters = $matches;
+            return true;
+        }
+
+        return false;
     }
 }

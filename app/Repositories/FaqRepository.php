@@ -23,6 +23,15 @@ class FaqRepository implements FaqRepositoryInterface
         }
         return $faqinfo;
     }
+    public function find(int $id): ?Faq
+    {
+        $stmt = $this->database->run("SELECT * FROM faq WHERE id = :id", ["id" => $id])->fetch();
+        if (!$stmt) {
+            return null;
+        }
+        $faq = $this->fromDbRow($stmt);
+        return $faq;
+    }
     public function insert(Faq $faq): Faq|null
     {
         $stmt = $this->database->run(
@@ -37,6 +46,24 @@ class FaqRepository implements FaqRepositoryInterface
         }
         $faq->id = $this->database->getLastID();
         return $faq;
+    }
+    public function update(Faq $faq): bool
+    {
+        $stmt = $this->database->run(
+            "UPDATE faq SET question = :question, answer = :answer WHERE id = :id",
+            [
+                "id" => $faq->id,
+                "question" => $faq->question,
+                "answer" => $faq->answer
+            ]
+        );
+        return $stmt->rowCount() === 0;
+    }
+    public function delete(Faq $faq): bool
+    {
+        $stmt = $this->database->run("DELETE FROM faq WHERE id = :id", ["id" => $faq->id]);
+
+        return $stmt->rowCount() > 0;
     }
     private function fromDbRow(mixed $row): Faq
     {

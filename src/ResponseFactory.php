@@ -18,6 +18,7 @@ class ResponseFactory
             $this->twig->addExtension(new DebugExtension());
         }
     }
+
     /**
      * @param string $view
      * @param array<mixed> $context
@@ -40,5 +41,18 @@ class ResponseFactory
         } catch (\Exception $e) {
             return new Response($e->getMessage(), 500);
         }
+    }
+    public function internalError(): Response
+    {
+        try {
+            $content = $this->twig->render('500.html.twig');
+            return new Response($content, 500);
+        } catch (\Exception $e) {
+            return new Response($e->getMessage(), 500);
+        }
+    }
+    public function redirect(string $url): Response
+    {
+        return new Response("", 302, "Location:" . $url);
     }
 }

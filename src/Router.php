@@ -9,7 +9,7 @@ use Twig\Error\SyntaxError;
 class Router
 {
     /** @var Route[] */
-    public array $routes;
+    public array $routes = [];
     public ResponseFactory $responseFactory;
     public function __construct(ResponseFactory $responseFactory)
     {
@@ -23,23 +23,16 @@ class Router
      */
     public function dispatch(Request $request): Response
     {
-        $matchedRoute = null;
-
         foreach ($this->routes as $route) {
             if ($route->matches($request->method, $request->path)) {
-                $matchedRoute = $route;
-                break;
+                $callback = $route->callback;
+                $request->routeParameters = $route->routeParameters;
+                $response = $callback($request);
+                return $response;
             }
         }
-
-        if ($matchedRoute === null) {
-            //Page not found, return 404
-            return $this->responseFactory->notFound();
-        }
-
-        $callback = $matchedRoute->callback;
-        $response = $callback();
-        return $response;
+        //No Match, return 404
+        return $this->responseFactory->notFound();
     }
     public function addRoute(string $method, string $path, callable $callback): void
     {
