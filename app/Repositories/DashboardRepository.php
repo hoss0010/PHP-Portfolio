@@ -16,7 +16,7 @@ class DashboardRepository implements DashboardRepositoryInterface
     }
     public function all(): array
     {
-        $stmt = $this->database->run("SELECT * From dashboard order by course")->fetchAll();
+        $stmt = $this->database->run("SELECT * From dashboard order by semester")->fetchAll();
         $dashboardinfo = [];
         foreach ($stmt as $row) {
             $dashboard = $this->fromDbRow($row);
@@ -36,11 +36,12 @@ class DashboardRepository implements DashboardRepositoryInterface
     public function insert(Dashboard $dashboard): Dashboard|null
     {
         $stmt = $this->database->run(
-            "INSERT INTO dashboard (semester, course, exam, EC, grade) VALUES (:semester, :course, :exam, :grade)",
+            "INSERT INTO dashboard (semester, course, exam, EC, grade) VALUES (:semester, :course, :exam, :EC, :grade)",
             [
             'semester' => $dashboard->semester,
             'course' => $dashboard->course,
             'exam' => $dashboard->exam,
+            'EC' => $dashboard->EC,
             'grade' => $dashboard->grade
             ]
         );
@@ -49,6 +50,31 @@ class DashboardRepository implements DashboardRepositoryInterface
         }
         $dashboard->id = $this->database->getLastID();
         return $dashboard;
+    }
+    public function update(Dashboard $dashboard): ?bool
+    {
+        $stmt = $this->database->run(
+            "UPDATE dashboard SET semester = :semester, 
+                                       course = :course,
+                                        exam = :exam, 
+                                        EC = :EC, 
+                                        grade =:grade WHERE id = :id",
+            [
+                "id" => $dashboard->id,
+                "semester" => $dashboard->semester,
+                "course" => $dashboard->course,
+                "exam" => $dashboard->exam,
+                "EC" => $dashboard->EC,
+                "grade" => $dashboard->grade,
+            ]
+        );
+        return $stmt->rowCount() === 0;
+    }
+    public function delete(Dashboard $dashboard): ?bool
+    {
+        $stmt = $this->database->run("DELETE FROM dashboard WHERE id = :id", ["id" => $dashboard->id]);
+
+        return $stmt->rowCount() > 0;
     }
     private function fromDbRow(mixed $row): Dashboard
     {

@@ -30,7 +30,10 @@ class RouteProvider implements RouteProviderInterface
         $dashboardController = $container->get(DashboardController::class);
         $router->addRoute("GET", "/dashboard", [$dashboardController, "dashboard"]);
         $router->addRoute("GET", "/dashboard/create", [$dashboardController, "create"]);
+        $router->addRoute("POST", "/dashboard", [$dashboardController, "store"]);
         $router->addRoute("GET", "/dashboard/(?<id>\d+)/edit", [$dashboardController, "show"]);
+        $router->addRoute("POST", "/dashboard/(?<id>\d+)/edit", [$dashboardController, "update"]);
+        $router->addRoute("GET", "/dashboard/(?<id>\d+)/delete", [$dashboardController, "delete"]);
 
         $blogController = $container->get(BlogController::class);
         $router->addRoute("GET", "/blog", [$blogController, "blog"]);

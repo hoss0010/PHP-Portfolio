@@ -8,6 +8,8 @@ use App\Controllers\DashboardController;
 use App\Controllers\FaqController;
 use App\Controllers\HomeController;
 use App\Controllers\ProfileController;
+use App\Repositories\BlogRepository;
+use App\Repositories\BlogRepositoryInterface;
 use App\Repositories\DashboardRepository;
 use App\Repositories\DashboardRepositoryInterface;
 use App\Repositories\FaqRepository;
@@ -34,6 +36,9 @@ class ServiceProvider implements ServiceProviderInterface
         $faqRepository = new FaqRepository($database);
         $container->set(FaqRepositoryInterface::class, $faqRepository);
 
+        $blogRepository = new BlogRepository($database);
+        $container->set(BlogRepositoryInterface::class, $blogRepository);
+
         $homeController = new HomeController($responseFactory);
         $container->set(HomeController::class, $homeController);
 
@@ -43,7 +48,7 @@ class ServiceProvider implements ServiceProviderInterface
         $dashboardController = new DashboardController($responseFactory, $dashboardRepository);
         $container->set(DashboardController::class, $dashboardController);
 
-        $blogController = new BlogController($responseFactory);
+        $blogController = new BlogController($responseFactory, $blogRepository);
         $container->set(BlogController::class, $blogController);
 
         $blogpostController = new BlogpostController($responseFactory);

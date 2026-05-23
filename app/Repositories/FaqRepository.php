@@ -47,7 +47,7 @@ class FaqRepository implements FaqRepositoryInterface
         $faq->id = $this->database->getLastID();
         return $faq;
     }
-    public function update(Faq $faq): bool
+    public function update(Faq $faq): ?bool
     {
         $stmt = $this->database->run(
             "UPDATE faq SET question = :question, answer = :answer WHERE id = :id",
@@ -59,7 +59,7 @@ class FaqRepository implements FaqRepositoryInterface
         );
         return $stmt->rowCount() === 0;
     }
-    public function delete(Faq $faq): bool
+    public function delete(Faq $faq): ?bool
     {
         $stmt = $this->database->run("DELETE FROM faq WHERE id = :id", ["id" => $faq->id]);
 

@@ -112,7 +112,77 @@
             </div>
         </div>
     </section>
+    <section id="blog">
+        <div class="blog-heading">
+            <h1>My Blog</h1>
+        </div>
+
+        <div class="blog-container">
+
+            {% for blog in blogs %}
+
+                <div class="blog-box">
+
+                    <div class="blog-image">
+                        <img src="/picture/{{ blog.image }}" alt="{{ blog.title }}">
+                    </div>
+
+                    <div class="blog-text">
+
+                    <span>
+                        {{ blog.publish_date }} / {{ blog.category }}
+                    </span>
+
+                        <a class="blog-title" href="/blog/{{ blog.id }}">
+                            {{ blog.title }}
+                        </a>
+
+                        <p>
+                            {{ blog.description|slice(0, 180) ~ '...' }}
+                        </p>
+
+                        <a href="/blog/{{ blog.id }}">
+                            Read More
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% else %}
+
+                <p>No blogs found.</p>
+
+            {% endfor %}
+
+        </div>
+    </section>
     <a href="/blog/create" class="create-btn">
         <i class="fa-solid fa-plus"></i>
     </a>
+    <a href="/faq/edit" class="edit-btn" id="toggleEdit">
+        <i class="fa-solid fa-pen"></i>
+    </a>
+
+    <script>
+        const toggleBtn = document.getElementById("toggleEdit");
+
+        toggleBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+
+            document.body.classList.toggle("edit-mode");
+
+            if (document.body.classList.contains("edit-mode")) {
+                toggleBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+            } else {
+                toggleBtn.innerHTML = '<i class="fa-solid fa-pen"></i>';
+            }
+        });
+
+        document.querySelectorAll(".faq-item").forEach((item) => {
+            item.addEventListener("click", () => {
+                item.classList.toggle("active");
+            });
+        });
+    </script>
 {% endblock %}

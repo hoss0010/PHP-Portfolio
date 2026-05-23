@@ -22,45 +22,50 @@
 </nav>
     <div class="d-flex justify-content-center align-items-center min-vh-100">
         <div class="w-100" style="max-width: 700px;">
-            <form method="POST" action="/blog">
+            <form method="POST" action="/dashboard/{{ dashboard.id }}/edit">
                 <div class="row mb-3 align-items-center">
                     <label for="semester" class="col-sm-2 col-form-label">Semester</label>
                     <div class="col-sm-10">
-                        <input type="text" id="semester" class="form-control" placeholder="Enter Semester" value="{{ dashboard.semester }}">
+                        <input type="text" id="semester" name="semester" class="form-control" placeholder="Enter Semester" value="{{ dashboard.semester }}">
+                        {% if errors.semester %}<div class="invalid-feedback d-block">{{ errors.semester }}</div>{% endif %}
                     </div>
                 </div>
 
                 <div class="row mb-3 align-items-center">
                     <label for="course" class="col-sm-2 col-form-label">Course</label>
                     <div class="col-sm-10">
-                        <input type="text" id="course" class="form-control" placeholder="Enter Course" value="{{ dashboard.course }}">
+                        <input type="text" id="course" name="course" class="form-control" placeholder="Enter Course" value="{{ dashboard.course }}">
+                        {% if errors.course %}<div class="invalid-feedback d-block">{{ errors.course }}</div>{% endif %}
                     </div>
                 </div>
 
                 <div class="row mb-3 align-items-center">
                     <label for="exam" class="col-sm-2 col-form-label">Exam</label>
                     <div class="col-sm-10">
-                        <input id="exam" class="form-control" placeholder="Exam Type" value="{{ dashboard.exam }}">
+                        <input id="exam" name="exam" class="form-control" placeholder="Exam Type" value="{{ dashboard.exam }}">
+                        {% if errors.exam %}<div class="invalid-feedback d-block">{{ errors.exam }}</div>{% endif %}
                     </div>
                 </div>
 
                 <div class="row mb-3 align-items-center">
                     <label for="EC" class="col-sm-2 col-form-label">EC</label>
                     <div class="col-sm-10">
-                        <input id="EC" class="form-control" placeholder="Enter EC" value="{{ dashboard.EC }}">
+                        <input id="EC" name="EC" class="form-control" placeholder="Enter EC" value="{{ dashboard.EC }}">
+                        {% if errors.EC %}<div class="invalid-feedback d-block">{{ errors.EC }}</div>{% endif %}
                     </div>
                 </div>
                 <div class="row mb-3 align-items-center">
                     <label for="status" class="col-sm-2 col-form-label">Grade Status</label>
                     <div class="col-sm-10">
-                        <input id="status" class="form-control" placeholder="Enter Grade Status" value="{{ dashboard.grade }}">
+                        <input id="status" name="grade" class="form-control" placeholder="Enter Grade Status" value="{{ dashboard.grade }}">
+                        {% if errors.grade %}<div class="invalid-feedback d-block">{{ errors.grade }}</div>{% endif %}
                     </div>
                 </div>
 
                 <div class="row">
                     <div class="col-sm-10 offset-sm-2">
                         <button type="submit" class="btn btn-primary">Submit</button>
-                        <a class="btn btn-danger" href="/faq/{{ faq.id }}/delete" onclick="return confirm('Are you sure you want to delete this FAQ?')">Delete</a>
+                        <a class="btn btn-danger" href="/dashboard/{{ dashboard.id }}/delete" onclick="return confirm('Are you sure you want to delete this Course?')">Delete</a>
                     </div>
                 </div>
             </form>
