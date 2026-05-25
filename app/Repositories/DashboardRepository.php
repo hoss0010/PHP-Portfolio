@@ -87,4 +87,42 @@ class DashboardRepository implements DashboardRepositoryInterface
         $dashboard->grade = $row->grade;
         return $dashboard;
     }
+    public function totalCredits(): float
+    {
+        $stmt = $this->database
+            ->run("
+            SELECT SUM(EC) as totalEC
+            FROM dashboard
+        ")
+            ->fetch();
+
+        return (float)($stmt->totalEC ?? 0);
+    }
+    public function achievedEC(): float
+    {
+        $stmt = $this->database->run("
+            SELECT SUM(EC) as totalEC 
+            FROM dashboard 
+            WHERE grade = 'Passed'
+        ")->fetch();
+
+        return (float)($stmt->totalEC ?? 0);
+    }
+    public function countCourses(): int
+    {
+        $stmt = $this->database->run("SELECT COUNT(*) as total FROM dashboard")->fetch();
+
+        return (int)$stmt->total;
+    }
+    public function totalSemesters(): int
+    {
+        $stmt = $this->database
+            ->run("
+            SELECT COUNT(DISTINCT semester) as totalSemesters
+            FROM dashboard
+        ")
+            ->fetch();
+
+        return (int)$stmt->totalSemesters;
+    }
 }

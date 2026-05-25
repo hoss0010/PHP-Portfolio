@@ -23,7 +23,25 @@ class DashboardController
     public function dashboard(): Response
     {
         $dashboard = $this->dashboardRepository->all();
-        return $this->responseFactory->view("/dashboard/dashboard.html.twig", ["dashboard" => $dashboard]);
+
+        $totalCourses = $this->dashboardRepository->countCourses();
+
+        $achievedEC = $this->dashboardRepository->achievedEC();
+
+        $totalCredits = $this->dashboardRepository->totalCredits();
+
+        $totalSemesters = $this->dashboardRepository->totalSemesters();
+
+        return $this->responseFactory->view(
+            "/dashboard/dashboard.html.twig",
+            [
+                "dashboard" => $dashboard,
+                "totalCourses" => $totalCourses,
+                "achievedEC" => $achievedEC,
+                "totalCredits" => $totalCredits,
+                "totalSemesters" => $totalSemesters
+            ]
+        );
     }
     public function create(): Response
     {
