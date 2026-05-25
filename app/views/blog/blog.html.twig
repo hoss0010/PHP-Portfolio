@@ -39,7 +39,7 @@
                     <div class="blog-text">
 
                     <span>
-                        {{ blog.publish_date }} / {{ blog.category }}
+                        {{ blog.publish_date|date("d F Y") }} / {{ blog.category }}
                     </span>
 
                         <a class="blog-title" href="/blog/{{ blog.id }}">
