@@ -82,6 +82,38 @@ class BlogController
         }
         return $this->responseFactory->view("/blog/show.html.twig", ["blog" => $blog]);
     }
+    public function update(Request $request): Response
+    {
+        $blogId = (int)$request->get('id');
+        $blog = $this->blogRepository->find($blogId);
+        if ($blog === null) {
+            return $this->responseFactory->notFound();
+        }
+
+        $errors = $this->validateInput($request);
+
+        if (!empty($errors)) {
+            return $this->responseFactory->view(
+                "blog/show.html.twig",
+                [
+                    "errors" => $errors,
+                    "blog" => $blog
+                ]
+            );
+        }
+
+        $blog->title = (string)$request->get("title") ?: $blog->title;
+        $blog->description = $request->get("description") ?: $blog->description;
+        $blog->image = $request->get("image") ?: $blog->image;
+        $blog->category = (string)$request->get("category") ?: $blog->category;
+        $blog->publish_date = $request->get("publish_date") ?: $blog->publish_date;
+
+        $blogUpdate = $this->blogRepository->update($blog);
+        if ($blogUpdate === null) {
+            return $this->responseFactory->internalError();
+        }
+        return $this->responseFactory->redirect("/blog");
+    }
     /**
      * @return array<string>
      */
