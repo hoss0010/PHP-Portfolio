@@ -72,6 +72,16 @@ class BlogController
 
         return $this->responseFactory->redirect("/blog");
     }
+    public function show(Request $request): Response
+    {
+        $blogId = (int)$request->get('id');
+        $blog = $this->blogRepository->find($blogId);
+
+        if ($blog === null) {
+            return $this->responseFactory->notFound();
+        }
+        return $this->responseFactory->view("/blog/show.html.twig", ["blog" => $blog]);
+    }
     /**
      * @return array<string>
      */
