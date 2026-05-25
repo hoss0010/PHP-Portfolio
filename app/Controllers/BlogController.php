@@ -114,6 +114,16 @@ class BlogController
         }
         return $this->responseFactory->redirect("/blog");
     }
+    public function delete(Request $request): Response
+    {
+        $blogId = (int)$request->get('id');
+        $blog = $this->blogRepository->find($blogId);
+        if ($blog === null) {
+            return $this->responseFactory->notFound();
+        }
+        $this->blogRepository->delete($blog);
+        return $this->responseFactory->redirect("/blog");
+    }
     /**
      * @return array<string>
      */
