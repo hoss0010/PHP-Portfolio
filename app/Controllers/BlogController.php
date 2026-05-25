@@ -2,7 +2,9 @@
 
 namespace App\Controllers;
 
+use App\models\Blog;
 use Framework\Response;
+use Framework\Request;
 use Framework\ResponseFactory;
 use App\Repositories\BlogRepositoryInterface;
 
@@ -33,5 +35,71 @@ class BlogController
     public function create(): Response
     {
         return $this->responseFactory->view("/blog/create.html.twig");
+    }
+
+    public function store(Request $request): Response
+    {
+        $title = (string)$request->get('title');
+        $description = (string)$request->get('description');
+        $image = (string)$request->get('image');
+        $category = (string)$request->get('category');
+        $publish_date = (string)$request->get('publish_date');
+
+        $errors = $this->validateInput($request);
+
+        $blog = new Blog();
+        $blog->title = $title;
+        $blog->description = $description;
+        $blog->image = $image;
+        $blog->category = $category;
+        $blog->publish_date = $publish_date;
+
+        if (!empty($errors)) {
+            return $this->responseFactory->view(
+                "blog/create.html.twig",
+                [
+                    "errors" => $errors,
+                    "blog" => $blog
+                ]
+            );
+        }
+
+        $blog = $this->blogRepository->insert($blog);
+
+        if ($blog === null) {
+            return $this->responseFactory->internalError();
+        }
+
+        return $this->responseFactory->redirect("/blog");
+    }
+    /**
+     * @return array<string>
+     */
+    private function validateInput(Request $request): array
+    {
+        $title = (string)$request->get('title');
+        $description = (string)$request->get('description');
+        $image = (string)$request->get('image');
+        $category = (string)$request->get('category');
+        $publish_date = (string)$request->get('publish_date');
+
+        $errors = [];
+        if (trim($title) === '') {
+            $errors['title'] = "Title is required and cannot be 0.";
+        }
+        if (trim($description) === '') {
+            $errors['description'] = "Description is required.";
+        }
+        if (trim($image) === '') {
+            $errors['image'] = "Image is required.";
+        }
+        if (trim($category) === '') {
+            $errors['category'] = "Category required.";
+        }
+        if (trim($publish_date) === '') {
+            $errors['publish_date'] = "Date is required.";
+        }
+
+        return $errors;
     }
 }
