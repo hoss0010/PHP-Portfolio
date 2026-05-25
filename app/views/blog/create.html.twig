@@ -35,7 +35,7 @@
                                name="title"
                                class="form-control"
                                value="{{ blog.title }}"
-                               placeholder="Enter title">
+                               placeholder="Enter title" required>
 
                         {% if errors.title %}
                             <div class="invalid-feedback d-block">{{ errors.title }}</div>
@@ -53,7 +53,7 @@
                               name="description"
                               class="form-control"
                               rows="5"
-                              placeholder="Enter description">{{ blog.description }}</textarea>
+                              placeholder="Enter description" required>{{ blog.description }}</textarea>
 
                         {% if errors.description %}
                             <div class="invalid-feedback d-block"> {{ errors.description }}</div>
@@ -73,7 +73,7 @@
                                name="image"
                                class="form-control"
                                value="{{ blog.image }}"
-                               placeholder="Example: teamwork.jpg">
+                               placeholder="Example: teamwork.jpg" required>
 
                         {% if errors.image %}
                             <div class="invalid-feedback d-block">{{ errors.image }}</div>
@@ -92,7 +92,7 @@
                                name="category"
                                class="form-control"
                                value="{{ blog.category }}"
-                               placeholder="Enter category">
+                               placeholder="Enter category" required>
 
                         {% if errors.category %}
                             <div class="invalid-feedback d-block">{{ errors.category }}</div>
@@ -110,7 +110,7 @@
                                id="publish_date"
                                name="publish_date"
                                class="form-control"
-                               value="{{ blog.publish_date }}">
+                               value="{{ blog.publish_date }}" required>
 
                         {% if errors.publish_date %}
                             <div class="invalid-feedback d-block">{{ errors.publish_date }}</div>
