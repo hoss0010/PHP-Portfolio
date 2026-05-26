@@ -79,7 +79,18 @@
                             <td>{{ info.course }}</td>
                             <td>{{ info.exam }}</td>
                             <td>{{ info.EC }}</td>
-                            <td>{{ info.grade }}</td>
+                            <td>
+                                {% if info.grade == 'Passed' %}
+                                    <span class="badge bg-success">Passed</span>
+
+                                {% elseif info.grade == 'Failed' %}
+                                    <span class="badge bg-danger">Failed</span>
+
+                                {% elseif info.grade == 'In Progress' %}
+                                    <span class="badge bg-warning text-dark">In Progress</span>
+
+                                {% endif %}
+                            </td>
 
                             <td class="edit-column">
                                 <a href="/dashboard/{{ info.id }}/edit" class="dashboard-edit-btn">

@@ -1,0 +1,15 @@
+{% extends "partials/base.html.twig" %}
+
+{% block title %}500 - Internal Server Error{% endblock %}
+
+{% block content %}
+    <div class="text-center mt-5">
+        <h1 class="display-1 text-danger">500</h1>
+        <h2>Internal Server Error</h2>
+        <p>Something went wrong on our side.</p>
+
+        <a href="/dashboard" class="btn btn-primary mt-3">
+            Back to Dashboard
+        </a>
+    </div>
+{% endblock %}
