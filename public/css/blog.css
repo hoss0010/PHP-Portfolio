@@ -42,12 +42,16 @@ body {
     border-radius: 16px;
     overflow: hidden;
     box-shadow: 0 10px 25px rgba(0,0,0,0.4);
-    transition: 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    display: flex;
+    flex-direction: column;
 }
 
 .blog-box:hover,
 .blog-box-1:hover {
-    transform: translateY(-6px);
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
 }
 
 /* IMAGE */
@@ -64,6 +68,7 @@ body {
     flex-direction: column;
     gap: 10px;
     text-align: left;
+    flex: 1;
 }
 
 /* META */
@@ -97,16 +102,11 @@ body {
 }
 
 /* READ MORE */
-.blog-text a:last-child {
-    margin-top: auto;
+.read-more {
     color: antiquewhite;
     font-size: 14px;
     text-decoration: none;
     transition: 0.3s;
-}
-
-.blog-text a:last-child:hover {
-    color: #fff;
 }
 /* ACTION AREA */
 .blog-actions {

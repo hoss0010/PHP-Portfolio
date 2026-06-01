@@ -47,7 +47,7 @@
                         </a>
 
                         <p>
-                            {{ blog.description}}..
+                            {{ blog.description|slice(0, 180) }}...
                         </p>
 
                         <div class="blog-actions">
