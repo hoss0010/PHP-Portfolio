@@ -51,9 +51,6 @@ class ServiceProvider implements ServiceProviderInterface
         $blogController = new BlogController($responseFactory, $blogRepository);
         $container->set(BlogController::class, $blogController);
 
-        $blogpostController = new BlogpostController($responseFactory);
-        $container->set(BlogpostController::class, $blogpostController);
-
         $faqController = new FaqController($responseFactory, $faqRepository);
         $container->set(FaqController::class, $faqController);
     }

@@ -38,11 +38,12 @@ class RouteProvider implements RouteProviderInterface
         $blogController = $container->get(BlogController::class);
         $router->addRoute("GET", "/blog", [$blogController, "blog"]);
         $router->addRoute("GET", "/blog/create", [$blogController, "create"]);
-        $router->addRoute("GET", "/blog/blogpost", [$blogController, "blogpost"]);
         $router->addRoute("POST", "/blog", [$blogController, "store"]);
         $router->addRoute("GET", "/blog/(?<id>\d+)/edit", [$blogController, "show"]);
         $router->addRoute("POST", "/blog/(?<id>\d+)/edit", [$blogController, "update"]);
         $router->addRoute("GET", "/blog/(?<id>\d+)/delete", [$blogController, "delete"]);
+        // blogpost page
+        $router->addRoute("GET", "/blog/blogpost", [$blogController, "blogpost"]);
 
 
         $faqController = $container->get(FaqController::class);
@@ -52,8 +53,5 @@ class RouteProvider implements RouteProviderInterface
         $router->addRoute("GET", "/faq/(?<id>\d+)/edit", [$faqController, "show"]);
         $router->addRoute("POST", "/faq/(?<id>\d+)/edit", [$faqController, "update"]);
         $router->addRoute("GET", "/faq/(?<id>\d+)/delete", [$faqController, "delete"]);
-
-        $blogpostController = $container->get(BlogPostController::class);
-        $router->addRoute("GET", "/blogpost", [$blogpostController, "blogpost"]);
     }
 }

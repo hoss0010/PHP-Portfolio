@@ -124,6 +124,11 @@ class BlogController
         $this->blogRepository->delete($blog);
         return $this->responseFactory->redirect("/blog");
     }
+    public function blogpost(): Response
+    {
+        $blogs = $this->blogRepository->all();
+        return $this->responseFactory->view("blogpost.html.twig", ["blogs" => $blogs]);
+    }
     /**
      * @return array<string>
      */
