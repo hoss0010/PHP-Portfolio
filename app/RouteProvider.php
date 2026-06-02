@@ -26,10 +26,7 @@ class RouteProvider implements RouteProviderInterface
 
         $homeController = $container->get(HomeController::class);
         $router->addRoute("GET", "/", [$homeController, "index"]);
-        $router->addRoute("GET", "/login", [$homeController, "login"]);
-
-        $profileController = $container->get(ProfileController::class);
-        $router->addRoute("GET", "/profile", [$profileController, "profile"]);
+        $router->addRoute("GET", "/home", [$homeController, "home"]);
 
         $userController = $container->get(UserController::class);
         $router->addRoute("GET", "/login", [$userController, "loginForm"]);
@@ -52,8 +49,7 @@ class RouteProvider implements RouteProviderInterface
         $router->addRoute("GET", "/blog", [$blogController, "blog"]);
         $router->addRoute("GET", "/blog/create", [$blogController, "create"])
             ->addMiddleware([$authMiddleware, "requireAdmin"]);
-        $router->addRoute("POST", "/blog", [$blogController, "store"])
-            ->addMiddleware([$authMiddleware, "requireAdmin"]);
+        $router->addRoute("POST", "/blog", [$blogController, "store"]);
         $router->addRoute("GET", "/blog/(?<id>\d+)/edit", [$blogController, "show"])
             ->addMiddleware([$authMiddleware, "requireAdmin"]);
         $router->addRoute("POST", "/blog/(?<id>\d+)/edit", [$blogController, "update"])

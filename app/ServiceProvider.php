@@ -8,6 +8,7 @@ use App\Controllers\DashboardController;
 use App\Controllers\FaqController;
 use App\Controllers\HomeController;
 use App\Controllers\ProfileController;
+use App\Controllers\UserController;
 use App\Middleware\AuthMiddleware;
 use App\Repositories\BlogRepository;
 use App\Repositories\BlogRepositoryInterface;
@@ -50,9 +51,6 @@ class ServiceProvider implements ServiceProviderInterface
         $homeController = new HomeController($responseFactory);
         $container->set(HomeController::class, $homeController);
 
-        $profileController = new ProfileController($responseFactory);
-        $container->set(ProfileController::class, $profileController);
-
         $dashboardController = new DashboardController($responseFactory, $dashboardRepository);
         $container->set(DashboardController::class, $dashboardController);
 
@@ -66,5 +64,8 @@ class ServiceProvider implements ServiceProviderInterface
 
         $authMiddleware = new AuthMiddleware($authService, $responseFactory);
         $container->set(AuthMiddleware::class, $authMiddleware);
+
+        $userController = new UserController($responseFactory, $userRepository, $authService);
+        $container->set(UserController::class, $userController);
     }
 }

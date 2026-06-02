@@ -4,23 +4,11 @@
 
 {% block stylesheet %}
     <link rel="stylesheet" href="/css/dashboard.css">
-    <link rel="stylesheet" href="/css/navbar.css">
     <link rel="stylesheet" href="/css/create-button.css">
 {% endblock %}
 
 {% block content %}
 
-    <nav>
-        <ul>
-            <li class="logo"><a href="#">Portfolio.</a></li>
-            <li><a href="/">Home</a></li>
-            <li><a href="/profile">Profile</a></li>
-            <li><a href="/dashboard" class="active">Dashboard</a></li>
-            <li><a href="/blog">Blog</a></li>
-            <li><a href="/faq">FAQ</a></li>
-            <li><a href="/login">LogIn</a></li>
-        </ul>
-    </nav>
     <div class="d-flex justify-content-center align-items-center min-vh-100">
         <div class="w-100" style="max-width: 700px;">
             <form method="POST" action="/dashboard">

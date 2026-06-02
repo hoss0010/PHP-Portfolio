@@ -7,4 +7,4 @@ CREATE TABLE users (
     password ,
     role TEXT
 );
-INSERT INTO users (firstname, lastname, username, email, password, role) VALUES ('Shahadat', 'Hossain', 'shahadat103518', 'hoss0010@gmail.com', 'abcd', 'admin' );
+INSERT INTO users (firstname, lastname, username, email, password, role) VALUES ('Shahadat', 'Hossain', 'hoss0010', 'hoss0010@hz.nl', '$2y$10$wpGbHZ/HuilnMR9JIJOefugWfUa2DCOgICtNQFIlW/NUJzj3lPzQq', 'admin' );

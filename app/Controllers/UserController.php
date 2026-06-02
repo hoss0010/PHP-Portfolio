@@ -58,7 +58,7 @@ class UserController
 
 
         if (!empty($errors)) {
-            return $this->responseFactory->view('home/login.html.twig', [
+            return $this->responseFactory->view('login/login.html.twig', [
                 'errors'     => $errors,
                 'identifier' => $identifier
             ]);
@@ -70,8 +70,6 @@ class UserController
         ];
 
         $redirect = $redirectMap[$user->role] ?? '/';
-
-
 
         return $this->responseFactory->redirect($redirect);
     }

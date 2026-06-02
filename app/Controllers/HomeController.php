@@ -19,10 +19,10 @@ class HomeController
 
     public function index(): Response
     {
-        return $this->responseFactory->view("home.html.twig");
+        return $this->responseFactory->view("profile.html.twig");
     }
-    public function login(): Response
+    public function home(): Response
     {
-        return $this->responseFactory->view("/login/login.html.twig");
+        return $this->responseFactory->view("home.html.twig");
     }
 }
