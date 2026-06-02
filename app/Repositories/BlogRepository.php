@@ -2,7 +2,7 @@
 
 namespace App\Repositories;
 
-use App\models\Blog;
+use App\Models\Blog;
 use Framework\Database;
 
 class BlogRepository implements BlogRepositoryInterface

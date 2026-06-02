@@ -2,7 +2,7 @@
 
 namespace App\Controllers;
 
-use App\models\Blog;
+use App\Models\Blog;
 use Framework\Response;
 use Framework\Request;
 use Framework\ResponseFactory;

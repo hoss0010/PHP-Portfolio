@@ -2,8 +2,8 @@
 
 namespace App\Repositories;
 
-use App\models\Dashboard;
-use App\models\Faq;
+use App\Models\Dashboard;
+use App\Models\Faq;
 use Framework\Database;
 
 class FaqRepository implements FaqRepositoryInterface

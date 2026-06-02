@@ -2,7 +2,7 @@
 
 namespace App\Repositories;
 
-use App\models\Faq;
+use App\Models\Faq;
 
 interface FaqRepositoryInterface
 {

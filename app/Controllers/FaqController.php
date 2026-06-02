@@ -2,7 +2,7 @@
 
 namespace App\Controllers;
 
-use App\models\Faq;
+use App\Models\Faq;
 use App\Repositories\FaqRepositoryInterface;
 use Framework\Response;
 use Framework\Request;

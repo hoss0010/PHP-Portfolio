@@ -8,6 +8,7 @@ use App\Controllers\DashboardController;
 use App\Controllers\FaqController;
 use App\Controllers\HomeController;
 use App\Controllers\ProfileController;
+use App\Controllers\UserController;
 use App\Middleware\AuthMiddleware;
 use Exception;
 use Framework\RouteProviderInterface;
@@ -29,6 +30,11 @@ class RouteProvider implements RouteProviderInterface
 
         $profileController = $container->get(ProfileController::class);
         $router->addRoute("GET", "/profile", [$profileController, "profile"]);
+
+        $userController = $container->get(UserController::class);
+        $router->addRoute("GET", "/login", [$userController, "loginForm"]);
+        $router->addRoute("POST", "/login", [$userController, "login"]);
+        $router->addRoute("GET", "/logout", [$userController, "logout"]);
 
         $dashboardController = $container->get(DashboardController::class);
         $router->addRoute("GET", "/dashboard", [$dashboardController, "dashboard"]);

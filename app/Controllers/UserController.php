@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use App\Repositories\UserRepositoryInterface;
 use App\Services\AuthService;
+use App\Models\User;
 use Framework\Request;
 use Framework\Response;
 use Framework\ResponseFactory;

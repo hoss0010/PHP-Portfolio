@@ -2,7 +2,7 @@
 
 namespace App\Controllers;
 
-use App\models\Dashboard;
+use App\Models\Dashboard;
 use App\Repositories\DashboardRepositoryInterface;
 use Framework\Request;
 use Framework\Response;
