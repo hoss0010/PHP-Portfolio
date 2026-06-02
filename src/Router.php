@@ -2,40 +2,77 @@
 
 namespace Framework;
 
-use Twig\Error\LoaderError;
-use Twig\Error\RuntimeError;
-use Twig\Error\SyntaxError;
-
 class Router
 {
+    private ResponseFactory $responseFactory;
+
     /** @var Route[] */
-    public array $routes = [];
-    public ResponseFactory $responseFactory;
+    private array $routes = [];
+
+    /** @var array<callable> */
+    private array $globalMiddleware = [];
+
     public function __construct(ResponseFactory $responseFactory)
     {
         $this->responseFactory = $responseFactory;
     }
 
     /**
-     * @throws SyntaxError
-     * @throws RuntimeError
-     * @throws LoaderError
+     * Dispatch the Request to the appropriate route and return a Response.
+     *
+     * @param Request $request
+     * @return Response
      */
     public function dispatch(Request $request): Response
     {
         foreach ($this->routes as $route) {
             if ($route->matches($request->method, $request->path)) {
-                $callback = $route->callback;
                 $request->routeParameters = $route->routeParameters;
-                $response = $callback($request);
-                return $response;
+
+                $pipeline = $this->buildMiddlewarePipeline($route);
+                return $pipeline($request);
             }
         }
-        //No Match, return 404
+
+        // No matching route found, return a 404 response
         return $this->responseFactory->notFound();
     }
-    public function addRoute(string $method, string $path, callable $callback): void
+
+    /**
+     * Add a new route to the router.
+     *
+     * @param string $method HTTP method
+     * @param string $path URL path
+     * @param callable $callback Callback function to handle the route
+     * @return Route
+     */
+    public function addRoute(string $method, string $path, callable $callback): Route
     {
-        $this->routes[] = new Route($method, $path, $callback);
+        $route = new Route($method, $path, $callback);
+        $this->routes[] = $route;
+        return $route;
+    }
+
+    public function addMiddleware(callable $middleware): void
+    {
+        $this->globalMiddleware[] = $middleware;
+    }
+
+    private function buildMiddlewarePipeline(Route $route): callable
+    {
+        $callback = $route->callback;
+        $middlewareStack = array_reverse(array_merge($this->globalMiddleware, $route->middleware));
+
+        $pipeline = function ($request) use ($callback) {
+            return $callback($request);
+        };
+
+        foreach ($middlewareStack as $middleware) {
+            $next = $pipeline;
+            $pipeline = function ($request) use ($middleware, $next) {
+                return $middleware($request, $next);
+            };
+        }
+        return $pipeline;
     }
 }

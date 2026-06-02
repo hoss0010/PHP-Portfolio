@@ -8,6 +8,7 @@ use App\Controllers\DashboardController;
 use App\Controllers\FaqController;
 use App\Controllers\HomeController;
 use App\Controllers\ProfileController;
+use App\Middleware\AuthMiddleware;
 use Exception;
 use Framework\RouteProviderInterface;
 use Framework\Router;
@@ -20,38 +21,54 @@ class RouteProvider implements RouteProviderInterface
      */
     public function register(Router $router, ServiceContainer $container): void
     {
+        $authMiddleware = $container->get(AuthMiddleware::class);
 
         $homeController = $container->get(HomeController::class);
         $router->addRoute("GET", "/", [$homeController, "index"]);
+        $router->addRoute("GET", "/login", [$homeController, "login"]);
 
         $profileController = $container->get(ProfileController::class);
         $router->addRoute("GET", "/profile", [$profileController, "profile"]);
 
         $dashboardController = $container->get(DashboardController::class);
         $router->addRoute("GET", "/dashboard", [$dashboardController, "dashboard"]);
-        $router->addRoute("GET", "/dashboard/create", [$dashboardController, "create"]);
-        $router->addRoute("POST", "/dashboard", [$dashboardController, "store"]);
+        $router->addRoute("GET", "/dashboard/create", [$dashboardController, "create"])
+            ->addMiddleware([$authMiddleware, "requireAdmin"]);
+        $router->addRoute("POST", "/dashboard", [$dashboardController, "store"])
+            ->addMiddleware([$authMiddleware, "requireAdmin"]);
         $router->addRoute("GET", "/dashboard/(?<id>\d+)/edit", [$dashboardController, "show"]);
-        $router->addRoute("POST", "/dashboard/(?<id>\d+)/edit", [$dashboardController, "update"]);
-        $router->addRoute("GET", "/dashboard/(?<id>\d+)/delete", [$dashboardController, "delete"]);
+        $router->addRoute("POST", "/dashboard/(?<id>\d+)/edit", [$dashboardController, "update"])
+            ->addMiddleware([$authMiddleware, "requireAdmin"]);
+        $router->addRoute("GET", "/dashboard/(?<id>\d+)/delete", [$dashboardController, "delete"])
+            ->addMiddleware([$authMiddleware, "requireAdmin"]);
 
         $blogController = $container->get(BlogController::class);
         $router->addRoute("GET", "/blog", [$blogController, "blog"]);
-        $router->addRoute("GET", "/blog/create", [$blogController, "create"]);
-        $router->addRoute("POST", "/blog", [$blogController, "store"]);
-        $router->addRoute("GET", "/blog/(?<id>\d+)/edit", [$blogController, "show"]);
-        $router->addRoute("POST", "/blog/(?<id>\d+)/edit", [$blogController, "update"]);
-        $router->addRoute("GET", "/blog/(?<id>\d+)/delete", [$blogController, "delete"]);
+        $router->addRoute("GET", "/blog/create", [$blogController, "create"])
+            ->addMiddleware([$authMiddleware, "requireAdmin"]);
+        $router->addRoute("POST", "/blog", [$blogController, "store"])
+            ->addMiddleware([$authMiddleware, "requireAdmin"]);
+        $router->addRoute("GET", "/blog/(?<id>\d+)/edit", [$blogController, "show"])
+            ->addMiddleware([$authMiddleware, "requireAdmin"]);
+        $router->addRoute("POST", "/blog/(?<id>\d+)/edit", [$blogController, "update"])
+            ->addMiddleware([$authMiddleware, "requireAdmin"]);
+        $router->addRoute("GET", "/blog/(?<id>\d+)/delete", [$blogController, "delete"])
+            ->addMiddleware([$authMiddleware, "requireAdmin"]);
         // blogpost page
         $router->addRoute("GET", "/blog/blogpost", [$blogController, "blogpost"]);
 
 
         $faqController = $container->get(FaqController::class);
         $router->addRoute("GET", "/faq", [$faqController, "faq"]);
-        $router->addRoute("GET", "/faq/create", [$faqController, "create"]);
-        $router->addRoute("POST", "/faq", [$faqController, "store"]);
-        $router->addRoute("GET", "/faq/(?<id>\d+)/edit", [$faqController, "show"]);
-        $router->addRoute("POST", "/faq/(?<id>\d+)/edit", [$faqController, "update"]);
-        $router->addRoute("GET", "/faq/(?<id>\d+)/delete", [$faqController, "delete"]);
+        $router->addRoute("GET", "/faq/create", [$faqController, "create"])
+            ->addMiddleware([$authMiddleware, "requireAdmin"]);
+        $router->addRoute("POST", "/faq", [$faqController, "store"])
+            ->addMiddleware([$authMiddleware, "requireAdmin"]);
+        $router->addRoute("GET", "/faq/(?<id>\d+)/edit", [$faqController, "show"])
+            ->addMiddleware([$authMiddleware, "requireAdmin"]);
+        $router->addRoute("POST", "/faq/(?<id>\d+)/edit", [$faqController, "update"])
+            ->addMiddleware([$authMiddleware, "requireAdmin"]);
+        $router->addRoute("GET", "/faq/(?<id>\d+)/delete", [$faqController, "delete"])
+            ->addMiddleware([$authMiddleware, "requireAdmin"]);
     }
 }

@@ -1,0 +1,52 @@
+{% extends "partials/base.html.twig" %}
+
+{% block title %}Portfolio Website | Login{% endblock %}
+
+{% block stylesheet %}
+    <link rel="stylesheet" href="/css/navbar.css">
+{% endblock %}
+
+{% block content %}
+
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-6">
+
+            <div class="card shadow">
+                <div class="card-header text-center">
+                    <h2>Login</h2>
+                </div>
+
+                <div class="card-body">
+
+                    <form method="POST" action="/login">
+
+                        <div class="mb-3">
+                            <label for="identifier" class="form-label">Email or Username</label>
+                            <input type="text" id="identifier" name="identifier" class="form-control" placeholder="Enter your e-mail or udername" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" id="password" name="password" class="form-control" required>
+                        </div>
+
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn btn-primary">Login as Admin</button>
+                        </div>
+
+                    </form>
+
+                    <hr>
+
+                    <div class="text-center">
+                        <p>Don't want to log in?</p>
+                        <a href="/guest" class="btn btn-outline-secondary">Continue as Guest</a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+{% endblock %}

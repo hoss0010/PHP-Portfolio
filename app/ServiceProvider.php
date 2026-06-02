@@ -8,12 +8,14 @@ use App\Controllers\DashboardController;
 use App\Controllers\FaqController;
 use App\Controllers\HomeController;
 use App\Controllers\ProfileController;
+use App\Middleware\AuthMiddleware;
 use App\Repositories\BlogRepository;
 use App\Repositories\BlogRepositoryInterface;
 use App\Repositories\DashboardRepository;
 use App\Repositories\DashboardRepositoryInterface;
 use App\Repositories\FaqRepository;
 use App\Repositories\FaqRepositoryInterface;
+use App\Services\AuthService;
 use Exception;
 use Framework\Database;
 use Framework\ResponseFactory;
@@ -27,6 +29,7 @@ class ServiceProvider implements ServiceProviderInterface
      */
     public function register(ServiceContainer $container): void
     {
+
         $responseFactory = $container->get(ResponseFactory::class);
         $database = $container->get(Database::class);
 
@@ -53,5 +56,10 @@ class ServiceProvider implements ServiceProviderInterface
 
         $faqController = new FaqController($responseFactory, $faqRepository);
         $container->set(FaqController::class, $faqController);
+
+        $authService = new AuthService($userRepository);
+
+        $authMiddleware = new AuthMiddleware($authService, $responseFactory);
+        $container->set(AuthMiddleware::class, $authMiddleware);
     }
 }

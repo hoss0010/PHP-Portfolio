@@ -2,7 +2,6 @@
 
 namespace Framework;
 
-
 class Route
 {
     public string $method;
@@ -29,5 +28,9 @@ class Route
         }
 
         return false;
+    }
+    public function addMiddleware(callable $middleware): void
+    {
+        $this->middleware[] = $middleware;
     }
 }

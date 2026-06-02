@@ -21,31 +21,8 @@ class HomeController
     {
         return $this->responseFactory->view("home.html.twig");
     }
-
-    public function profile(): Response
+    public function login(): Response
     {
-        return $this->responseFactory->view("profile.html.twig");
-    }
-
-    /**
-     */
-    public function dashboard(): Response
-    {
-        return $this->responseFactory->view("dashboard.html.twig");
-    }
-
-    public function blog(): Response
-    {
-        return $this->responseFactory->view("blog.html.twig");
-    }
-
-    public function faq(): Response
-    {
-        return $this->responseFactory->view("faq.html.twig");
-    }
-
-    public function blogpost(): Response
-    {
-        return $this->responseFactory->view("blogpost.html.twig");
+        return $this->responseFactory->view("/Login/login.html.twig");
     }
 }

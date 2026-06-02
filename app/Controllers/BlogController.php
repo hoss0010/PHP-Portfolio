@@ -127,7 +127,7 @@ class BlogController
     public function blogpost(): Response
     {
         $blogs = $this->blogRepository->all();
-        return $this->responseFactory->view("blogpost.html.twig", ["blogs" => $blogs]);
+        return $this->responseFactory->view("/blog/blogpost.html.twig", ["blogs" => $blogs]);
     }
     /**
      * @return array<string>
