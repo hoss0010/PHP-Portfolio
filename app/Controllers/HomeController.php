@@ -23,6 +23,6 @@ class HomeController
     }
     public function login(): Response
     {
-        return $this->responseFactory->view("/Login/login.html.twig");
+        return $this->responseFactory->view("/login/login.html.twig");
     }
 }

@@ -15,6 +15,8 @@ use App\Repositories\DashboardRepository;
 use App\Repositories\DashboardRepositoryInterface;
 use App\Repositories\FaqRepository;
 use App\Repositories\FaqRepositoryInterface;
+use App\Repositories\UserRepository;
+use App\Repositories\UserRepositoryInterface;
 use App\Services\AuthService;
 use Exception;
 use Framework\Database;
@@ -32,6 +34,9 @@ class ServiceProvider implements ServiceProviderInterface
 
         $responseFactory = $container->get(ResponseFactory::class);
         $database = $container->get(Database::class);
+
+        $userRepository = new UserRepository($database);
+        $container->set(UserRepositoryInterface::class, $userRepository);
 
         $dashboardRepository = new DashboardRepository($database);
         $container->set(DashboardRepositoryInterface::class, $dashboardRepository);
