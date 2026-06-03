@@ -5,6 +5,7 @@
 {% block stylesheet %}
     <link rel="stylesheet" href="/css/faq.css">
     <link rel="stylesheet" href="/css/create-button.css">
+    <link rel="stylesheet" href="/css/alert.css">
 {% endblock %}
 
 {% block content %}
@@ -15,6 +16,27 @@
             <h1>Frequently Asked Questions</h1>
             <p>Everything you need to know</p>
         </header>
+
+        {% if flash.success %}
+            <div id="successAlert" class="toast-message success-toast">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>{{ flash.success }}</span>
+            </div>
+        {% endif %}
+
+        {% if flash.info %}
+            <div id="infoAlert" class="toast-message info-toast">
+                <i class="fa-solid fa-pen"></i>
+                <span>{{ flash.info }}</span>
+            </div>
+        {% endif %}
+
+        {% if flash.danger %}
+            <div id="dangerAlert" class="toast-message danger-toast">
+                <i class="fa-solid fa-trash"></i>
+                <span>{{ flash.danger }}</span>
+            </div>
+        {% endif %}
 
         <div class="faq-container">
 
@@ -72,6 +94,22 @@
                 item.classList.toggle("active");
             });
         });
+
+        {% if user is defined and user and user.role == 'admin' %}
+        const alerts = document.querySelectorAll(
+            '#successAlert, #infoAlert, #dangerAlert'
+        );
+        alerts.forEach(function (alert) {
+            setTimeout(function () {
+                alert.classList.add('fade-out');
+
+                setTimeout(function () {
+                    alert.remove();
+                }, 500);
+            }, 3000);
+        });
+        {% endif %}
+
     </script>
 
 {% endblock %}

@@ -146,10 +146,10 @@
                 }
             });
 
+            {% if user is defined and user and user.role == 'admin' %}
             const alerts = document.querySelectorAll(
                 '#successAlert, #infoAlert, #dangerAlert'
             );
-
             alerts.forEach(function (alert) {
                 setTimeout(function () {
                     alert.classList.add('fade-out');
@@ -159,6 +159,7 @@
                     }, 500);
                 }, 3000);
             });
+            {% endif %}
         }
     </script>
 {% endblock %}

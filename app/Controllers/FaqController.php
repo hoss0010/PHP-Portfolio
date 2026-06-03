@@ -22,11 +22,13 @@ class FaqController
     }
     public function faq(Request $request): Response
     {
+        $flash = $request->session->getFlash();
         $user = $request->getAttribute('user');
         $faq = $this->faqRepository->all();
         return $this->responseFactory->view("/faq/faq.html.twig", [
             "user" => $user,
-            "faq" => $faq
+            "faq" => $faq,
+            "flash" => $flash
         ]);
     }
     public function create(Request $request): Response
@@ -60,6 +62,7 @@ class FaqController
             return $this->responseFactory->internalError();
         }
 
+        $request->session->flash('success', 'FAQ created successfully.');
         return $this->responseFactory->redirect("/faq");
     }
     public function show(Request $request): Response
@@ -91,6 +94,8 @@ class FaqController
         if ($faqUpdate === null) {
             return $this->responseFactory->internalError();
         }
+
+        $request->session->flash('info', 'FAQ updated successfully.');
         return $this->responseFactory->redirect("/faq");
     }
     public function delete(Request $request): Response
@@ -101,6 +106,8 @@ class FaqController
             return $this->responseFactory->notFound();
         }
         $this->faqRepository->delete($faq);
+
+        $request->session->flash('danger', 'FAQ deleted successfully.');
         return $this->responseFactory->redirect("/faq");
     }
 }
