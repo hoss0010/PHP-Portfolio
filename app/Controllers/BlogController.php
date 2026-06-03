@@ -22,6 +22,7 @@ class BlogController
     }
     public function blog(Request $request): Response
     {
+        $flash = $request->session->getFlash();
         $user = $request->getAttribute('user');
         $blogs = $this->blogRepository->all();
 
@@ -29,7 +30,8 @@ class BlogController
             "/blog/blog.html.twig",
             [
                 "user" => $user,
-                "blogs" => $blogs
+                "blogs" => $blogs,
+                "flash" => $flash
             ]
         );
     }
@@ -78,6 +80,7 @@ class BlogController
             return $this->responseFactory->internalError();
         }
 
+        $request->session->flash('success', 'Blog created successfully.');
         return $this->responseFactory->redirect("/blog");
     }
     public function show(Request $request): Response
@@ -124,6 +127,7 @@ class BlogController
         if ($blogUpdate === null) {
             return $this->responseFactory->internalError();
         }
+        $request->session->flash('info', 'Blog updated successfully.');
         return $this->responseFactory->redirect("/blog");
     }
     public function delete(Request $request): Response
@@ -134,6 +138,8 @@ class BlogController
             return $this->responseFactory->notFound();
         }
         $this->blogRepository->delete($blog);
+
+        $request->session->flash('danger', 'Blog deleted successfully.');
         return $this->responseFactory->redirect("/blog");
     }
     public function blogpost(Request $request): Response
