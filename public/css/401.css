@@ -1,0 +1,213 @@
+/* DESIGN SYSTEM CONSTANTS */
+:root {
+    --bg-main: #0f0f12;                       /* Core dark theme background */
+    --bg-glass: rgba(20, 20, 25, 0.85);       /* Exact navbar glass surface placement */
+    --border-color: rgba(255, 255, 255, 0.08); /* Soft container divider border */
+
+    --text-primary: antiquewhite;             /* Your main accent color preference */
+    --text-secondary: #ddd;                   /* Main clean legible secondary body text */
+
+    /* CUSTOM TARGETED ACCENTS */
+    --accent-error: #ff6b6b;                  /* Requested soft error coral */
+    --accent-status: #0ea5e9;                 /* Requested gorgeous bright system blue */
+}
+
+/* BASE RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body.app-dark-theme {
+    font-family: Arial, sans-serif;
+    background-color: var(--bg-main);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* CONTAINER LAYOUT */
+.app-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    margin-top: 70px; /* Aligns with your 70px fixed body navbar offset spacing */
+}
+
+.error-wrapper {
+    max-width: 580px;
+    width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* HEURISTIC 1: INLINE SYSTEM STATUS BADGE */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--bg-glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-color);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 32px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--accent-status); /* Uses gorgeous blue to signal a running system */
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--accent-status);
+}
+
+/* VISUAL WARNING NODE */
+.lock-container {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.lock-glow {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: var(--accent-error); /* Uses red coral background glow strictly for security warning */
+    opacity: 0.15;
+    filter: blur(20px);
+    border-radius: 50%;
+}
+
+.lock-icon {
+    font-size: 2.5rem;
+}
+
+/* TYPOGRAPHY */
+.error-meta {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--accent-error); /* High lights explicit error code in crimson red */
+    margin-bottom: 8px;
+}
+
+.error-heading {
+    font-size: 2.2rem;
+    font-weight: 500;
+    color: var(--text-primary); /* Renders beautifully in antiquewhite */
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+}
+
+.error-lead {
+    color: var(--text-secondary); /* Balanced clean #ddd tone layout text */
+    font-size: 1.05rem;
+    line-height: 1.5;
+    max-width: 480px;
+    margin-bottom: 36px;
+    opacity: 0.85;
+}
+
+/* HEURISTIC 9 & 5: ROLE DIAGNOSIS CARDS */
+.diagnosis-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    width: 100%;
+    margin-bottom: 40px;
+}
+
+.diag-card {
+    background-color: var(--bg-glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: left;
+    transition: all 0.3s ease;
+}
+
+.diag-card:hover {
+    background: rgba(255, 255, 255, 0.02);
+    border-color: rgba(250, 235, 215, 0.25); /* Subtle brand highlight border on card interaction hover */
+}
+
+.diag-card h3 {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--text-primary); /* Headers clearly standout in antiquewhite */
+    margin-bottom: 8px;
+}
+
+.diag-card p {
+    font-size: 0.9rem;
+    color: var(--text-secondary); /* Restful message presentation text */
+    line-height: 1.5;
+    opacity: 0.75;
+}
+
+/* ACTION ROUTING BUTTON SYSTEMS */
+.control-actions {
+    display: flex;
+    gap: 16px;
+    width: 100%;
+    justify-content: center;
+}
+
+.action-btn {
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.primary-btn {
+    background-color: var(--text-primary); /* antiquewhite core action choice button */
+    color: var(--bg-main);
+}
+
+.primary-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(250, 235, 215, 0.2);
+}
+
+.secondary-btn {
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+}
+
+.secondary-btn:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+    border-color: var(--text-primary);
+}
+
+/* RESPONSIVE DESIGN BREAKPOINTS */
+@media (max-width: 540px) {
+    .diagnosis-grid {
+        grid-template-columns: 1fr;
+    }
+    .control-actions {
+        flex-direction: column;
+    }
+    .action-btn {
+        text-align: center;
+    }
+}

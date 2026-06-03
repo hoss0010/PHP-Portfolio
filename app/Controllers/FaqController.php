@@ -20,14 +20,21 @@ class FaqController
         $this->responseFactory = $responseFactory;
         $this->faqRepository = $faqRepository;
     }
-    public function faq(): Response
+    public function faq(Request $request): Response
     {
+        $user = $request->getAttribute('user');
         $faq = $this->faqRepository->all();
-        return $this->responseFactory->view("/faq/faq.html.twig", ["faq" => $faq]);
+        return $this->responseFactory->view("/faq/faq.html.twig", [
+            "user" => $user,
+            "faq" => $faq
+        ]);
     }
-    public function create(): Response
+    public function create(Request $request): Response
     {
-        return $this->responseFactory->view("/faq/create.html.twig");
+        $user = $request->getAttribute('user');
+        return $this->responseFactory->view("/faq/create.html.twig", [
+            "user" => $user
+        ]);
     }
     public function store(Request $request): Response
     {
@@ -57,6 +64,7 @@ class FaqController
     }
     public function show(Request $request): Response
     {
+        $user = $request->getAttribute('user');
         $faqId = (int)$request->get('id');
         $faq = $this->faqRepository->find($faqId);
 
@@ -64,7 +72,9 @@ class FaqController
             return $this->responseFactory->notFound();
         }
 
-        return $this->responseFactory->view("faq/show.html.twig", ["faq" => $faq]);
+        return $this->responseFactory->view("faq/show.html.twig", [
+            "user" => $user,
+            "faq" => $faq]);
     }
     public function update(Request $request): Response
     {

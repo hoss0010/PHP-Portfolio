@@ -1,0 +1,141 @@
+/* CONTAINER */
+.login-wrapper {
+    /* Accounts perfectly for your 70px body padding and centers beautifully */
+    min-height: calc(100vh - 70px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0f0f12; /* Matches your core body background */
+    padding: 20px;
+}
+
+/* CONTAINER BOX */
+.login-box {
+    width: 100%;
+    max-width: 380px;
+    background: rgba(20, 20, 25, 0.85); /* Matches your navbar surface exactly */
+    backdrop-filter: blur(12px);         /* Matches your exact navbar glass blur */
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 40px 30px;
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* TYPOGRAPHY */
+.login-title-area {
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+.login-title-area h2 {
+    color: #0ea5e9; /* Matches your navbar active/logo color */
+    font-size: 1.8rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+}
+
+.login-title-area p {
+    color: #ddd; /* Matches your default navbar link text */
+    font-size: 0.9rem;
+    opacity: 0.7;
+    margin: 0;
+}
+
+/* INPUT FIELDS */
+.input-field {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-field label {
+    color: #ddd;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 6px;
+    opacity: 0.8;
+}
+
+.input-field input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.input-field input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.08);
+    border-color: antiquewhite; /* Glow highlights using the premium brand accent */
+}
+
+.input-field input::placeholder {
+    color: rgba(255, 255, 255, 0.25);
+}
+
+/* ERROR HANDLING SYSTEM */
+.error-banner {
+    background: rgba(255, 77, 77, 0.1);
+    border: 1px solid rgba(255, 77, 77, 0.2);
+    color: #ff6b6b;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.field-error {
+    color: #ff6b6b;
+    font-size: 0.8rem;
+    margin-top: 4px;
+}
+
+/* BUTTON SYSTEMS */
+.btn-main {
+    width: 100%;
+    background: antiquewhite; /* Crisp theme focal button */
+    color: #0f0f12;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.btn-main:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(250, 235, 215, 0.2);
+}
+
+.or-separator {
+    text-align: center;
+    color: #ddd;
+    opacity: 0.4;
+    margin: 20px 0;
+    font-size: 0.85rem;
+}
+
+.btn-link-style {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: #0ea5e9;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.btn-link-style:hover {
+    color: antiquewhite; /* Subtle change to match hover animations */
+    text-decoration: underline;
+}

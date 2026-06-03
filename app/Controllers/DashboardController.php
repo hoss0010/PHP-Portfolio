@@ -20,8 +20,9 @@ class DashboardController
         $this->responseFactory = $responseFactory;
         $this->dashboardRepository = $dashboardRepository;
     }
-    public function dashboard(): Response
+    public function dashboard(Request $request): Response
     {
+        $user = $request->getAttribute('user');
         $dashboard = $this->dashboardRepository->all();
 
         $totalCourses = $this->dashboardRepository->countCourses();
@@ -35,6 +36,7 @@ class DashboardController
         return $this->responseFactory->view(
             "/dashboard/dashboard.html.twig",
             [
+                "user" => $user,
                 "dashboard" => $dashboard,
                 "totalCourses" => $totalCourses,
                 "achievedEC" => $achievedEC,
@@ -43,9 +45,15 @@ class DashboardController
             ]
         );
     }
-    public function create(): Response
+    public function create(Request $request): Response
     {
-        return $this->responseFactory->view("/dashboard/create.html.twig");
+        $user = $request->getAttribute('user');
+        return $this->responseFactory->view(
+            "/dashboard/create.html.twig",
+            [
+                "user" => $user
+            ]
+        );
     }
     public function store(Request $request): Response
     {
@@ -84,13 +92,17 @@ class DashboardController
     }
     public function show(Request $request): Response
     {
+        $user = $request->getAttribute('user');
         $dashboardId = (int)$request->get('id');
         $dashboard = $this->dashboardRepository->find($dashboardId);
 
         if ($dashboard === null) {
             return $this->responseFactory->notFound();
         }
-        return $this->responseFactory->view("/dashboard/show.html.twig", ["dashboard" => $dashboard]);
+        return $this->responseFactory->view("/dashboard/show.html.twig", [
+            "user" => $user,
+            "dashboard" => $dashboard
+        ]);
     }
     public function update(Request $request): Response
     {

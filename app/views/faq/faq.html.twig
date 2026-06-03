@@ -43,28 +43,30 @@
 
     </main>
 
-    <a href="/faq/create" class="create-btn">
-        <i class="fa-solid fa-plus"></i>
-    </a>
-    <a href="/faq/edit" class="edit-btn" id="toggleEdit">
-        <i class="fa-solid fa-pen"></i>
-    </a>
+    {% if user is defined and user and user.role == 'admin' %}
+        <a href="/faq/create" class="create-btn">
+            <i class="fa-solid fa-plus"></i>
+        </a>
+        <a href="/faq/edit" class="edit-btn" id="toggleEdit">
+            <i class="fa-solid fa-pen"></i>
+        </a>
+    {% endif %}
 
     <script>
         const toggleBtn = document.getElementById("toggleEdit");
+        if (toggleBtn) {
+            toggleBtn.addEventListener("click", function (e) {
+                e.preventDefault();
 
-        toggleBtn.addEventListener("click", function (e) {
-            e.preventDefault();
+                document.body.classList.toggle("edit-mode");
 
-            document.body.classList.toggle("edit-mode");
-
-            if (document.body.classList.contains("edit-mode")) {
-                toggleBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
-            } else {
-                toggleBtn.innerHTML = '<i class="fa-solid fa-pen"></i>';
-            }
-        });
-
+                if (document.body.classList.contains("edit-mode")) {
+                    toggleBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                } else {
+                    toggleBtn.innerHTML = '<i class="fa-solid fa-pen"></i>';
+                }
+            });
+        }
         document.querySelectorAll(".faq-item").forEach((item) => {
             item.addEventListener("click", () => {
                 item.classList.toggle("active");

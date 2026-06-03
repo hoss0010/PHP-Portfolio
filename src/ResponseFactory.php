@@ -61,6 +61,11 @@ class ResponseFactory
     }
     public function notAuthorized(): Response
     {
-        return new Response("Unauthorized", 401,);
+        try {
+            $content = $this->twig->render('401.html.twig');
+            return new Response($content, 401);
+        } catch (\Exception $e) {
+            return new Response($e->getMessage(), 401);
+        }
     }
 }

@@ -64,19 +64,31 @@ class UserController
             ]);
         }
 
-        $redirectMap = [
-            'admin'         => '/admin',
-            'guest'       => '/guest',
-        ];
-
-        $redirect = $redirectMap[$user->role] ?? '/';
-
-        return $this->responseFactory->redirect($redirect);
+        return $this->responseFactory->redirect('/home');
     }
 
     public function logout(Request $request): Response
     {
         $this->authService->logout($request->session);
         return $this->responseFactory->redirect('/login');
+    }
+
+    public function loginAsGuest(Request $request): Response
+    {
+        $user = $this->authService->loginWithCredentials(
+            'guest',
+            'guest',
+            $request->session
+        );
+
+        if (!$user) {
+            return $this->responseFactory->view('login/login.html.twig', [
+                'errors' => [
+                    'general' => 'Guest account is not active.'
+                ]
+            ]);
+        }
+
+        return $this->responseFactory->redirect('/');
     }
 }

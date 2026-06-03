@@ -20,21 +20,29 @@ class BlogController
         $this->responseFactory = $responseFactory;
         $this->blogRepository = $blogRepository;
     }
-    public function blog(): Response
+    public function blog(Request $request): Response
     {
+        $user = $request->getAttribute('user');
         $blogs = $this->blogRepository->all();
 
         return $this->responseFactory->view(
             "/blog/blog.html.twig",
             [
+                "user" => $user,
                 "blogs" => $blogs
             ]
         );
     }
 
-    public function create(): Response
+    public function create(Request $request): Response
     {
-        return $this->responseFactory->view("/blog/create.html.twig");
+        $user = $request->getAttribute('user');
+        return $this->responseFactory->view(
+            "/blog/create.html.twig",
+            [
+                "user" => $user
+            ]
+        );
     }
 
     public function store(Request $request): Response
@@ -74,13 +82,17 @@ class BlogController
     }
     public function show(Request $request): Response
     {
+        $user = $request->getAttribute('user');
         $blogId = (int)$request->get('id');
         $blog = $this->blogRepository->find($blogId);
 
         if ($blog === null) {
             return $this->responseFactory->notFound();
         }
-        return $this->responseFactory->view("/blog/show.html.twig", ["blog" => $blog]);
+        return $this->responseFactory->view("/blog/show.html.twig", [
+                "user" => $user,
+                "blog" => $blog
+            ]);
     }
     public function update(Request $request): Response
     {
@@ -124,10 +136,14 @@ class BlogController
         $this->blogRepository->delete($blog);
         return $this->responseFactory->redirect("/blog");
     }
-    public function blogpost(): Response
+    public function blogpost(Request $request): Response
     {
+        $user = $request->getAttribute('user');
         $blogs = $this->blogRepository->all();
-        return $this->responseFactory->view("/blog/blogpost.html.twig", ["blogs" => $blogs]);
+        return $this->responseFactory->view("/blog/blogpost.html.twig", [
+            "blogs" => $blogs,
+            "user" => $user
+        ]);
     }
     /**
      * @return array<string>

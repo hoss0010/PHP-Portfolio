@@ -1,0 +1,50 @@
+{% extends "partials/base_error.html.twig" %}
+
+{% block title %}401 - Access Restricted{% endblock %}
+
+{% block stylesheet %}
+    <link rel="stylesheet" href="/css/401.css">
+{% endblock %}
+
+{% block content %}
+    <div class="app-container">
+        <div class="error-wrapper">
+
+            <!-- Heuristic 1: System Status Signal -->
+            <div class="status-badge">
+                <span class="status-dot"></span> System Operational
+            </div>
+
+            <!-- Centered Icon Node -->
+            <div class="lock-container">
+                <div class="lock-glow"></div>
+                <div class="lock-icon">🔒</div>
+            </div>
+
+            <!-- Error Messaging -->
+            <div class="error-meta">Error 401</div>
+            <h1 class="error-heading">Admin Access Required</h1>
+            <p class="error-lead">The section you are trying to open is restricted to Admin accounts. Guest accounts cannot view these pages.</p>
+
+            <!-- Heuristic 9 & 5: Clear Two-Role Diagnosis Grid -->
+            <div class="diagnosis-grid">
+                <div class="diag-card">
+                    <h3>Are you an Admin?</h3>
+                    <p>If you have an administrator profile, please log in below to verify your account identity credentials.</p>
+                </div>
+
+                <div class="diag-card">
+                    <h3>Are you a Guest?</h3>
+                    <p>Guest users do not have access permission here. Use the action below to return safely back to the public homepage.</p>
+                </div>
+            </div>
+
+            <!-- Heuristic 9: High-Contrast Recovery Control Row -->
+            <div class="control-actions">
+                <a href="/login" class="action-btn primary-btn">Log In as Admin</a>
+                <a href="/home" class="action-btn secondary-btn">Back to Home</a>
+            </div>
+
+        </div>
+    </div>
+{% endblock %}

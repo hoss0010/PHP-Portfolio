@@ -98,7 +98,7 @@
                                id="publish_date"
                                name="publish_date"
                                class="form-control"
-                               value="{{ blog.publish_date }}" required>
+                               value="{{ blog.publish_date|date('Y-m-d') }}" required>
 
                         {% if errors.publish_date %}
                             <div class="invalid-feedback d-block">{{ errors.publish_date }}</div>

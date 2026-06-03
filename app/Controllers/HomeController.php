@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use Framework\Request;
 use Framework\Response;
 use Framework\ResponseFactory;
 use Twig\Error\LoaderError;
@@ -17,12 +18,16 @@ class HomeController
         $this->responseFactory = $responseFactory;
     }
 
-    public function index(): Response
+    public function profile(): Response
     {
         return $this->responseFactory->view("profile.html.twig");
     }
-    public function home(): Response
+    public function about(Request $request): Response
     {
-        return $this->responseFactory->view("home.html.twig");
+        $user = $request->getAttribute('user');
+
+        return $this->responseFactory->view("aboutMe.html.twig", [
+            'user' => $user
+        ]);
     }
 }

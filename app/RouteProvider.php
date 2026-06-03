@@ -23,14 +23,16 @@ class RouteProvider implements RouteProviderInterface
     public function register(Router $router, ServiceContainer $container): void
     {
         $authMiddleware = $container->get(AuthMiddleware::class);
+        $router->addMiddleware([$authMiddleware, "handle"]);
 
         $homeController = $container->get(HomeController::class);
-        $router->addRoute("GET", "/", [$homeController, "index"]);
-        $router->addRoute("GET", "/home", [$homeController, "home"]);
+        $router->addRoute("GET", "/", [$homeController, "profile"]);
+        $router->addRoute("GET", "/about", [$homeController, "about"]);
 
         $userController = $container->get(UserController::class);
         $router->addRoute("GET", "/login", [$userController, "loginForm"]);
         $router->addRoute("POST", "/login", [$userController, "login"]);
+        $router->addRoute("POST", "/guest", [$userController, "loginAsGuest"]);
         $router->addRoute("GET", "/logout", [$userController, "logout"]);
 
         $dashboardController = $container->get(DashboardController::class);

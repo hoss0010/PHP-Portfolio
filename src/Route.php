@@ -10,6 +10,7 @@ class Route
     public $callback;
     /** @var string[] */
     public array $routeParameters;
+    /** @var array<callable> */
     public array $middleware = [];
     public function __construct(string $method, string $path, callable $callback)
     {
