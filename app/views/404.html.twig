@@ -1,10 +1,51 @@
-{% extends "partials/base.html.twig" %}
+{% extends "partials/base_error.html.twig" %}
 
-{% block title %}Portfolio Website | Page Not Found{% endblock %}
+{% block title %}404 - Page Not Found{% endblock %}
+
 {% block stylesheet %}
-<link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/401.css">
 {% endblock %}
 
 {% block content %}
-    <h1>404 - Page Not Found</h1>
+    <div class="app-container">
+        <div class="error-wrapper">
+
+            <!-- Heuristic 1: Visibility of System Status -->
+            <!-- Explicitly shows that the platform is online, but the specific destination is missing -->
+            <div class="status-badge">
+                <span class="status-dot"></span> System Operational
+            </div>
+
+            <!-- Centered Icon Node -->
+            <div class="lock-container">
+                <div class="lock-glow" style="background-color: var(--accent-success);"></div>
+                <div class="lock-icon">🔍</div>
+            </div>
+
+            <!-- Error Messaging -->
+            <div class="error-meta">Error 404</div>
+            <h1 class="error-heading">Page Not Found</h1>
+            <p class="error-lead">The page you are looking for doesn't exist or has been moved to a new destination layout path.</p>
+
+            <!-- Heuristic 5 & 9: Error Prevention / Help Users Recognize, Diagnose, and Recover -->
+            <div class="diagnosis-grid">
+                <div class="diag-card">
+                    <h3>Check URL Link</h3>
+                    <p>A simple typo can break your destination direction. Please review your browser's address bar syntax closely.</p>
+                </div>
+
+                <div class="diag-card">
+                    <h3>System Upgrade</h3>
+                    <p>If you followed an old bookmark, the page may have moved. Check your projects or assignment folders for the new location</p>
+                </div>
+            </div>
+
+            <!-- Heuristic 9: Clear Recovery Path Choice Actions -->
+            <div class="control-actions">
+                <a href="/" class="action-btn primary-btn">Go to Profilepage</a>
+                <button onclick="window.history.back()" class="action-btn secondary-btn">Go Back</button>
+            </div>
+
+        </div>
+    </div>
 {% endblock %}

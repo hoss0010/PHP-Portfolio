@@ -22,6 +22,7 @@ class DashboardController
     }
     public function dashboard(Request $request): Response
     {
+        $flash = $request->session->getFlash();
         $user = $request->getAttribute('user');
         $dashboard = $this->dashboardRepository->all();
 
@@ -41,7 +42,8 @@ class DashboardController
                 "totalCourses" => $totalCourses,
                 "achievedEC" => $achievedEC,
                 "totalCredits" => $totalCredits,
-                "totalSemesters" => $totalSemesters
+                "totalSemesters" => $totalSemesters,
+                "flash" => $flash
             ]
         );
     }
@@ -88,6 +90,7 @@ class DashboardController
             return $this->responseFactory->internalError();
         }
 
+        $request->session->flash('success', 'Course created successfully.');
         return $this->responseFactory->redirect("/dashboard");
     }
     public function show(Request $request): Response
@@ -134,6 +137,8 @@ class DashboardController
         if ($dashboardUpdate === null) {
             return $this->responseFactory->internalError();
         }
+
+        $request->session->flash('info', 'Course updated successfully.');
         return $this->responseFactory->redirect("/dashboard");
     }
     public function delete(Request $request): Response
@@ -144,6 +149,8 @@ class DashboardController
             return $this->responseFactory->notFound();
         }
         $this->dashboardRepository->delete($dashboard);
+
+        $request->session->flash('danger', 'Course deleted successfully.');
         return $this->responseFactory->redirect("/dashboard");
     }
     /**

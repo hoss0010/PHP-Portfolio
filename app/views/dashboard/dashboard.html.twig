@@ -5,6 +5,7 @@
 {% block stylesheet %}
     <link rel="stylesheet" href="/css/dashboard.css">
     <link rel="stylesheet" href="/css/create-button.css">
+    <link rel="stylesheet" href="/css/alert.css">
 {% endblock %}
 
 {% block content %}
@@ -15,6 +16,27 @@
             <h1>Dashboard</h1>
             <p>Overview of your progress</p>
         </header>
+
+        {% if flash.success %}
+            <div id="successAlert" class="toast-message success-toast">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>{{ flash.success }}</span>
+            </div>
+        {% endif %}
+
+        {% if flash.info %}
+            <div id="infoAlert" class="toast-message info-toast">
+                <i class="fa-solid fa-pen"></i>
+                <span>{{ flash.info }}</span>
+            </div>
+        {% endif %}
+
+        {% if flash.danger %}
+            <div id="dangerAlert" class="toast-message danger-toast">
+                <i class="fa-solid fa-trash"></i>
+                <span>{{ flash.danger }}</span>
+            </div>
+        {% endif %}
 
         <!-- STATS -->
         <section class="stats-grid">
@@ -75,7 +97,7 @@
                                     <span class="badge bg-danger">Failed</span>
 
                                 {% elseif info.grade == 'In Progress' %}
-                                    <span class="badge bg-warning text-dark">In Progress</span>
+                                    <span class="badge bg-info text-dark">In Progress</span>
 
                                 {% endif %}
                             </td>
@@ -122,6 +144,20 @@
                 } else {
                     toggleBtn.innerHTML = '<i class="fa-solid fa-pen"></i>';
                 }
+            });
+
+            const alerts = document.querySelectorAll(
+                '#successAlert, #infoAlert, #dangerAlert'
+            );
+
+            alerts.forEach(function (alert) {
+                setTimeout(function () {
+                    alert.classList.add('fade-out');
+
+                    setTimeout(function () {
+                        alert.remove();
+                    }, 500);
+                }, 3000);
             });
         }
     </script>

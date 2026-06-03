@@ -13,7 +13,7 @@
         <div class="w-100" style="max-width: 700px;">
             <form method="POST" action="/dashboard/{{ dashboard.id }}/edit">
                 <div class="row mb-3 align-items-center">
-                    <label for="semester" class="col-sm-2 col-form-label">Semester</label>
+                    <label for="semester" class="col-sm-2 col-form-label">Semester <span class="text-danger">*</span></label>
                     <div class="col-sm-10">
                         <input type="text" id="semester" name="semester" class="form-control" placeholder="Enter Semester" value="{{ dashboard.semester }}" required>
                         {% if errors.semester %}<div class="invalid-feedback d-block">{{ errors.semester }}</div>{% endif %}
@@ -21,7 +21,7 @@
                 </div>
 
                 <div class="row mb-3 align-items-center">
-                    <label for="course" class="col-sm-2 col-form-label">Course</label>
+                    <label for="course" class="col-sm-2 col-form-label">Course <span class="text-danger">*</span></label>
                     <div class="col-sm-10">
                         <input type="text" id="course" name="course" class="form-control" placeholder="Enter Course" value="{{ dashboard.course }}" required>
                         {% if errors.course %}<div class="invalid-feedback d-block">{{ errors.course }}</div>{% endif %}
@@ -29,7 +29,7 @@
                 </div>
 
                 <div class="row mb-3 align-items-center">
-                    <label for="exam" class="col-sm-2 col-form-label">Exam</label>
+                    <label for="exam" class="col-sm-2 col-form-label">Exam <span class="text-danger">*</span></label>
                     <div class="col-sm-10">
                         <input id="exam" name="exam" class="form-control" placeholder="Exam Type" value="{{ dashboard.exam }}" required>
                         {% if errors.exam %}<div class="invalid-feedback d-block">{{ errors.exam }}</div>{% endif %}
@@ -37,14 +37,14 @@
                 </div>
 
                 <div class="row mb-3 align-items-center">
-                    <label for="EC" class="col-sm-2 col-form-label">EC</label>
+                    <label for="EC" class="col-sm-2 col-form-label">EC <span class="text-danger">*</span></label>
                     <div class="col-sm-10">
                         <input id="EC" name="EC" class="form-control" placeholder="Enter EC" value="{{ dashboard.EC }}" required>
                         {% if errors.EC %}<div class="invalid-feedback d-block">{{ errors.EC }}</div>{% endif %}
                     </div>
                 </div>
                 <div class="row mb-3 align-items-center">
-                    <label for="status" class="col-sm-2 col-form-label">Grade Status</label>
+                    <label for="status" class="col-sm-2 col-form-label">Grade Status <span class="text-danger">*</span></label>
                     <div class="col-sm-10">
                         <select id="status" name="grade" class="form-select {% if errors.grade %}is-invalid{% endif %}" required>
                             <option value="">Select Grade Status</option>

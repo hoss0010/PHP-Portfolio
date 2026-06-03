@@ -64,7 +64,7 @@ class UserController
             ]);
         }
 
-        return $this->responseFactory->redirect('/home');
+        return $this->responseFactory->redirect('/');
     }
 
     public function logout(Request $request): Response
