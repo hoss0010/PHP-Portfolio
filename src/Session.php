@@ -81,12 +81,17 @@ class Session
 
     public function destroy(): void
     {
-        session_destroy();
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            session_destroy();
+        }
         $this->sessionStart();
     }
 
     public function sessionStart(): void
     {
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            return;
+        }
         session_name('maestro');
 
         session_set_cookie_params([

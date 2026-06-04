@@ -73,7 +73,7 @@ class FaqControllerTest extends TestCase
             ->method('view')
             ->with(
                 '/faq/create.html.twig',
-                $this->isType('array')
+                $this->isArray()
             )
             ->willReturn($expectedResponse);
 
