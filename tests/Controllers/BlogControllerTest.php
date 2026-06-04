@@ -298,4 +298,19 @@ class BlogControllerTest extends TestCase
 
         $this->assertSame($expectedResponse, $response);
     }
+
+    public function testStoreReturnsValidationError(): void
+    {
+        $request = $this->createMock(Request::class);
+        $request->method('get')->willReturn('');
+
+        $request->session = $this->createMock(\Framework\Session::class);
+
+        $this->responseFactory
+            ->expects($this->once())
+            ->method('view')
+            ->willReturn($this->createMock(Response::class));
+
+        $this->controller->store($request);
+    }
 }

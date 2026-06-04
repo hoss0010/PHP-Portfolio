@@ -68,7 +68,7 @@ class DashboardRepository implements DashboardRepositoryInterface
                 "grade" => $dashboard->grade,
             ]
         );
-        return $stmt->rowCount() === 0;
+        return $stmt->rowCount() > 0;
     }
     public function delete(Dashboard $dashboard): ?bool
     {
