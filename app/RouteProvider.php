@@ -79,5 +79,8 @@ class RouteProvider implements RouteProviderInterface
         $apiController = $container->get(ApiController::class);
         $router->addRoute('GET', '/api/dashboard', [$apiController, 'dashboard']);
         $router->addRoute('GET', '/dashboard/api-view', [$dashboardController, 'apiView']);
+
+        $router->addRoute('GET', '/api/faqs', [$apiController, 'faqs']);
+        $router->addRoute('GET', '/faq/api-view', [$faqController, 'apiView']);
     }
 }

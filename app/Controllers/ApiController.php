@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Repositories\FaqRepositoryInterface;
 use App\Repositories\DashboardRepositoryInterface;
 use Framework\Request;
 use Framework\Response;
@@ -11,7 +12,8 @@ class ApiController extends ApiBaseController
 {
     public function __construct(
         ResponseFactory $responseFactory,
-        private DashboardRepositoryInterface $dashboardRepository
+        private DashboardRepositoryInterface $dashboardRepository,
+        private FaqRepositoryInterface $faqRepository
     ) {
         parent::__construct($responseFactory);
     }
@@ -34,6 +36,26 @@ class ApiController extends ApiBaseController
 
         return $this->apiJson(
             'dashboard',
+            $data,
+            $request->path,
+            total: count($data)
+        );
+    }
+    public function faqs(Request $request): Response
+    {
+        $faqs = $this->faqRepository->all();
+
+        $data = array_map(
+            fn($faq) => [
+                'id' => $faq->id,
+                'question' => $faq->question,
+                'answer' => $faq->answer,
+            ],
+            $faqs
+        );
+
+        return $this->apiJson(
+            'faqs',
             $data,
             $request->path,
             total: count($data)

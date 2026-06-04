@@ -62,7 +62,19 @@
             {% endfor %}
 
         </div>
+        <section class="text-center mt-5">
 
+            <h2>API Demonstration</h2>
+
+            <p>
+                View FAQ data loaded dynamically through the API.
+            </p>
+
+            <a href="/faq/api-view" class="btn btn-primary">
+                View FAQs via API
+            </a>
+
+        </section>
     </main>
 
     {% if user is defined and user and user.role == 'admin' %}

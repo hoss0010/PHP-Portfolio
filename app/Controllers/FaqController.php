@@ -110,4 +110,15 @@ class FaqController
         $request->session->flash('danger', 'FAQ deleted successfully.');
         return $this->responseFactory->redirect("/faq");
     }
+    public function apiView(Request $request): Response
+    {
+        $user = $request->getAttribute('user');
+
+        return $this->responseFactory->view(
+            '/faq/api-view.html.twig',
+            [
+                'user' => $user
+            ]
+        );
+    }
 }

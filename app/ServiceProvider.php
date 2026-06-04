@@ -69,7 +69,7 @@ class ServiceProvider implements ServiceProviderInterface
         $userController = new UserController($responseFactory, $userRepository, $authService);
         $container->set(UserController::class, $userController);
 
-        $apiController = new ApiController($responseFactory, $dashboardRepository);
+        $apiController = new ApiController($responseFactory, $dashboardRepository, $faqRepository);
         $container->set(ApiController::class, $apiController);
     }
 }

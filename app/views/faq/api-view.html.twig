@@ -1,0 +1,81 @@
+{% extends "partials/base.html.twig" %}
+
+{% block title %}Portfolio Website | FAQ API{% endblock %}
+
+{% block content %}
+
+    <div class="container-fluid bg-light min-vh-100 py-5">
+
+        <div class="container">
+
+            <div class="text-center mb-5">
+                <h1 class="display-5 fw-bold text-dark">
+                    FAQ API View
+                </h1>
+
+                <p class="lead text-secondary">
+                    Data loaded dynamically using fetch()
+                </p>
+            </div>
+
+            <div class="accordion" id="faqAccordion">
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        async function loadFaqs() {
+
+            const response = await fetch('/api/faqs');
+
+            const result = await response.json();
+
+            const container =
+                document.getElementById('faqAccordion');
+
+            result.data.forEach((faq, index) => {
+
+                container.innerHTML += `
+            <div class="accordion-item">
+
+                <h2 class="accordion-header">
+
+                    <button
+                        class="accordion-button collapsed"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#faq${index}">
+
+                        ${faq.question}
+
+                    </button>
+
+                </h2>
+
+                <div
+                    id="faq${index}"
+                    class="accordion-collapse collapse"
+                    data-bs-parent="#faqAccordion">
+
+                    <div class="accordion-body">
+
+                        ${faq.answer}
+
+                    </div>
+
+                </div>
+
+            </div>
+        `;
+            });
+        }
+
+        loadFaqs();
+
+    </script>
+
+{% endblock %}
