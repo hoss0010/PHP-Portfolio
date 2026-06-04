@@ -2,6 +2,7 @@
 
 namespace Framework;
 
+use JsonException;
 use Twig\Environment;
 use Twig\Extension\DebugExtension;
 use Twig\Loader\FilesystemLoader;
@@ -67,5 +68,17 @@ class ResponseFactory
         } catch (\Exception $e) {
             return new Response($e->getMessage(), 401);
         }
+    }
+
+    /**
+     * @throws JsonException
+     */
+    public function json(mixed $data, int $statusCode = 200): Response
+    {
+        return new Response(
+            json_encode($data, JSON_THROW_ON_ERROR),
+            $statusCode,
+            'Content-Type: application/json'
+        );
     }
 }

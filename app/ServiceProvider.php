@@ -2,6 +2,7 @@
 
 namespace App;
 
+use App\Controllers\ApiController;
 use App\Controllers\BlogController;
 use App\Controllers\BlogpostController;
 use App\Controllers\DashboardController;
@@ -67,5 +68,8 @@ class ServiceProvider implements ServiceProviderInterface
 
         $userController = new UserController($responseFactory, $userRepository, $authService);
         $container->set(UserController::class, $userController);
+
+        $apiController = new ApiController($responseFactory, $dashboardRepository);
+        $container->set(ApiController::class, $apiController);
     }
 }

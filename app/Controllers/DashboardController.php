@@ -183,4 +183,15 @@ class DashboardController
 
         return $errors;
     }
+    public function apiView(Request $request): Response
+    {
+        $user = $request->getAttribute('user');
+
+        return $this->responseFactory->view(
+            'dashboard/api-view.html.twig',
+            [
+                'user' => $user
+            ]
+        );
+    }
 }

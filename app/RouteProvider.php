@@ -2,6 +2,7 @@
 
 namespace App;
 
+use App\Controllers\ApiController;
 use App\Controllers\BlogController;
 use App\Controllers\BlogpostController;
 use App\Controllers\DashboardController;
@@ -74,5 +75,9 @@ class RouteProvider implements RouteProviderInterface
             ->addMiddleware([$authMiddleware, "requireAdmin"]);
         $router->addRoute("GET", "/faq/(?<id>\d+)/delete", [$faqController, "delete"])
             ->addMiddleware([$authMiddleware, "requireAdmin"]);
+
+        $apiController = $container->get(ApiController::class);
+        $router->addRoute('GET', '/api/dashboard', [$apiController, 'dashboard']);
+        $router->addRoute('GET', '/dashboard/api-view', [$dashboardController, 'apiView']);
     }
 }

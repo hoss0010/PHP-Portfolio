@@ -1,0 +1,172 @@
+{% extends "partials/base.html.twig" %}
+
+{% block title %}Dashboard API View{% endblock %}
+
+{% block content %}
+
+    <div class="container-fluid bg-light min-vh-100 py-5">
+
+        <div class="container">
+
+            <div class="text-center mb-5">
+                <h1 class="display-5 fw-bold text-dark">
+                    Dashboard API View
+                </h1>
+
+                <p class="lead text-secondary">
+                    Data loaded dynamically using fetch() from /api/dashboard
+                </p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="row g-4 mb-5">
+
+                <div class="col-md-3">
+                    <div class="card border-primary shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <h6 class="text-muted">Total Credit</h6>
+                            <h2 id="totalCredits" class="text-primary">
+                                Loading...
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card border-success shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <h6 class="text-muted">Achieved</h6>
+                            <h2 id="achievedEC" class="text-success">
+                                Loading...
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card border-info shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <h6 class="text-muted">Total Courses</h6>
+                            <h2 id="totalCourses" class="text-info">
+                                Loading...
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card border-warning shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <h6 class="text-muted">Total Semesters</h6>
+                            <h2 id="totalSemesters" class="text-warning">
+                                Loading...
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Table -->
+            <div class="card shadow">
+
+                <div class="card-body">
+
+                    <div class="table-responsive">
+
+                        <table class="table table-striped table-hover align-middle">
+
+                            <thead class="table-light">
+                            <tr>
+                                <th>Semester</th>
+                                <th>Course</th>
+                                <th>Exam</th>
+                                <th>EC</th>
+                                <th>Status</th>
+                            </tr>
+                            </thead>
+
+                            <tbody id="dashboardTableBody">
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        async function loadDashboard() {
+
+            const response = await fetch('/api/dashboard');
+
+            const result = await response.json();
+
+            const tbody = document.getElementById('dashboardTableBody');
+
+            let totalCredits = 0;
+            let achievedEC = 0;
+
+            result.data.forEach(item => {
+
+                totalCredits += Number(item.EC);
+
+                if (item.grade === 'Passed') {
+                    achievedEC += Number(item.EC);
+                }
+
+                let badge = '';
+
+                if (item.grade === 'Passed') {
+                    badge =
+                        '<span class="badge bg-success">Passed</span>';
+                }
+                else if (item.grade === 'Failed') {
+                    badge =
+                        '<span class="badge bg-danger">Failed</span>';
+                }
+                else {
+                    badge =
+                        '<span class="badge bg-warning text-dark">In Progress</span>';
+                }
+
+                tbody.innerHTML += `
+            <tr>
+                <td>${item.semester}</td>
+                <td>${item.course}</td>
+                <td>${item.exam}</td>
+                <td>${item.EC}</td>
+                <td>${badge}</td>
+            </tr>
+        `;
+            });
+
+            document.getElementById('totalCredits').textContent =
+                totalCredits + ' EC';
+
+            document.getElementById('achievedEC').textContent =
+                achievedEC + ' EC';
+
+            document.getElementById('totalCourses').textContent =
+                result.data.length;
+
+            const semesters =
+                [...new Set(result.data.map(x => x.semester))];
+
+            document.getElementById('totalSemesters').textContent =
+                semesters.length;
+        }
+
+        loadDashboard();
+
+    </script>
+
+{% endblock %}
