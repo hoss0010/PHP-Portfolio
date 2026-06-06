@@ -33,8 +33,10 @@ class RouteProvider implements RouteProviderInterface
         $userController = $container->get(UserController::class);
         $router->addRoute("GET", "/login", [$userController, "loginForm"]);
         $router->addRoute("POST", "/login", [$userController, "login"]);
-        $router->addRoute("POST", "/guest", [$userController, "loginAsGuest"]);
         $router->addRoute("GET", "/logout", [$userController, "logout"]);
+        $router->addRoute("POST", "/guest", [$userController, "loginAsGuest"]);
+        $router->addRoute("GET", "/register", [$userController, "registerForm"]);
+        $router->addRoute("POST", "/register", [$userController, "register"]);
 
         $dashboardController = $container->get(DashboardController::class);
         $router->addRoute("GET", "/dashboard", [$dashboardController, "dashboard"]);

@@ -55,7 +55,27 @@ class UserRepository implements UserRepositoryInterface
 
         return $this->fromDbRow($row);
     }
-
+    public function store(User $user): void
+    {
+        $this->database->run(
+            "INSERT INTO users (firstname, lastname, username, email, password, role) VALUES (
+                                                                                 :firstname,
+                                                                                 :lastname,
+                                                                                 :username,
+                                                                                 :email,
+                                                                                 :password,
+                                                                                 :role
+                                                                                 )",
+            [
+                'firstname' => $user->firstname,
+                'lastname'  => $user->lastname,
+                'username'  => $user->username,
+                'email'     => $user->email,
+                'password'  => $user->password,
+                'role'      => $user->role,
+            ]
+        );
+    }
     private function fromDbRow($row): User
     {
 

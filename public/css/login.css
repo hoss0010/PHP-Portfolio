@@ -42,6 +42,25 @@
     margin: 0;
 }
 
+/* Register */
+.register-link {
+    text-align: center;
+    margin: 18px 0;
+    color: #aaa;
+    font-size: 14px;
+}
+
+.register-link a {
+    color: antiquewhite;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 5px;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
 /* INPUT FIELDS */
 .input-field {
     margin-bottom: 20px;

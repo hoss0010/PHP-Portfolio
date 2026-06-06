@@ -91,4 +91,78 @@ class UserController
 
         return $this->responseFactory->redirect('/');
     }
+    public function registerForm(Request $request): Response
+    {
+        return $this->responseFactory->view('register.html.twig');
+    }
+    public function register(Request $request): Response
+    {
+        $firstname = trim((string)$request->get('firstname'));
+        $lastname = trim((string)$request->get('lastname'));
+        $username = trim((string)$request->get('username'));
+        $email = trim((string)$request->get('email'));
+        $password = (string)$request->get('password');
+        $confirmPassword = (string)$request->get('confirmpassword');
+
+        $errors = [];
+
+        if ($firstname === '') {
+            $errors['firstname'] = 'First name is required.';
+        }
+
+        if ($lastname === '') {
+            $errors['lastname'] = 'Last name is required.';
+        }
+
+        if ($username === '') {
+            $errors['username'] = 'Username is required.';
+        }
+
+        if ($email === '') {
+            $errors['email'] = 'Email is required.';
+        } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $errors['email'] = 'Invalid email address.';
+        }
+
+        if ($password === '') {
+            $errors['password'] = 'Password is required.';
+        }
+
+        if ($password !== $confirmPassword) {
+            $errors['confirmpassword'] = 'Passwords do not match.';
+        }
+
+        if ($this->UserRepository->findByEmail($email)) {
+            $errors['email'] = 'Email already exists.';
+        }
+
+        if ($this->UserRepository->findByUsername($username)) {
+            $errors['username'] = 'Username already exists.';
+        }
+
+        if (!empty($errors)) {
+            return $this->responseFactory->view('register.html.twig', [
+                'errors' => $errors,
+                'old' => [
+                    'firstname' => $firstname,
+                    'lastname' => $lastname,
+                    'username' => $username,
+                    'email' => $email,
+                ]
+            ]);
+        }
+
+        $user = new User();
+
+        $user->firstname = $firstname;
+        $user->lastname = $lastname;
+        $user->username = $username;
+        $user->email = $email;
+        $user->password = password_hash($password, PASSWORD_DEFAULT);
+        $user->role = 'guest';
+
+        $this->UserRepository->store($user);
+
+        return $this->responseFactory->redirect('/login');
+    }
 }
