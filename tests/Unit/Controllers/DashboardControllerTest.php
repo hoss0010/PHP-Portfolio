@@ -1,10 +1,10 @@
 <?php
 
-namespace Controllers;
+namespace Unit\Controllers;
 
-use App\Controllers\FaqController;
-use App\Models\Faq;
-use App\Repositories\FaqRepositoryInterface;
+use App\Controllers\DashboardController;
+use App\Models\Dashboard;
+use App\Repositories\DashboardRepositoryInterface;
 use Framework\Request;
 use Framework\Response;
 use Framework\ResponseFactory;
@@ -13,58 +13,71 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
 #[AllowMockObjectsWithoutExpectations]
-class FaqControllerTest extends TestCase
+class DashboardControllerTest extends TestCase
 {
-    private FaqRepositoryInterface&MockObject $faqRepository;
+    private DashboardRepositoryInterface&MockObject $dashboardRepository;
     private ResponseFactory&MockObject $responseFactory;
 
-    private FaqController $controller;
+    private DashboardController $controller;
 
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->faqRepository = $this->createMock(FaqRepositoryInterface::class);
+        $this->dashboardRepository = $this->createMock(DashboardRepositoryInterface::class);
         $this->responseFactory = $this->createMock(ResponseFactory::class);
 
-        $this->controller = new FaqController(
+        $this->controller = new DashboardController(
             $this->responseFactory,
-            $this->faqRepository
+            $this->dashboardRepository
         );
     }
 
-    public function testFaqReturnsViewWithAllFaqs(): void
+    public function testDashboardReturnsViewWithData(): void
     {
-        $request = new Request('GET', '/faq', [], []);
+        $request = new Request('GET', '/dashboard', [], []);
 
-        $faqs = [new Faq(), new Faq()];
-
+        $dashboards = [new Dashboard(), new Dashboard()];
         $expectedResponse = $this->createMock(Response::class);
 
-        $this->faqRepository
+        $this->dashboardRepository
             ->expects($this->once())
             ->method('all')
-            ->willReturn($faqs);
+            ->willReturn($dashboards);
+
+        $this->dashboardRepository
+            ->expects($this->once())
+            ->method('countCourses')
+            ->willReturn(10);
+
+        $this->dashboardRepository
+            ->expects($this->once())
+            ->method('achievedEC')
+            ->willReturn(45.0);
+
+        $this->dashboardRepository
+            ->expects($this->once())
+            ->method('totalCredits')
+            ->willReturn(60.0);
+
+        $this->dashboardRepository
+            ->expects($this->once())
+            ->method('totalSemesters')
+            ->willReturn(2);
 
         $this->responseFactory
             ->expects($this->once())
             ->method('view')
-            ->with(
-                '/faq/faq.html.twig',
-                $this->callback(function ($data) use ($faqs) {
-                    return $data['faq'] === $faqs;
-                })
-            )
             ->willReturn($expectedResponse);
 
-        $response = $this->controller->faq($request);
+        $response = $this->controller->dashboard($request);
 
         $this->assertSame($expectedResponse, $response);
     }
 
-    public function testCreateReturnsCreateView(): void
+    public function testCreateReturnsView(): void
     {
-        $request = new Request('GET', '/faq/create', [], []);
+        $request = new Request('GET', '/dashboard/create', [], []);
 
         $expectedResponse = $this->createMock(Response::class);
 
@@ -72,7 +85,7 @@ class FaqControllerTest extends TestCase
             ->expects($this->once())
             ->method('view')
             ->with(
-                '/faq/create.html.twig',
+                '/dashboard/create.html.twig',
                 $this->isArray()
             )
             ->willReturn($expectedResponse);
@@ -82,15 +95,18 @@ class FaqControllerTest extends TestCase
         $this->assertSame($expectedResponse, $response);
     }
 
-    public function testStoreReturnsErrorsWhenQuestionMissing(): void
+    public function testStoreReturnsValidationErrors(): void
     {
         $request = new Request(
             'POST',
-            '/faq',
+            '/dashboard',
             [],
             [
-                'question' => '',
-                'answer' => 'Test Answer'
+                'semester' => '0',
+                'course' => '',
+                'exam' => '',
+                'EC' => '0',
+                'grade' => ''
             ]
         );
 
@@ -100,9 +116,9 @@ class FaqControllerTest extends TestCase
             ->expects($this->once())
             ->method('view')
             ->with(
-                'faq/create.html.twig',
+                'dashboard/create.html.twig',
                 $this->callback(function ($data) {
-                    return isset($data['errors']['question']);
+                    return isset($data['errors']);
                 })
             )
             ->willReturn($expectedResponse);
@@ -112,40 +128,44 @@ class FaqControllerTest extends TestCase
         $this->assertSame($expectedResponse, $response);
     }
 
-    public function testStoreCreatesFaqAndRedirects(): void
+    public function testStoreCreatesDashboardAndRedirects(): void
     {
         $request = new Request(
             'POST',
-            '/faq',
+            '/dashboard',
             [],
             [
-                'question' => 'Test Question',
-                'answer' => 'Test Answer'
+                'semester' => '1',
+                'course' => 'Programming',
+                'exam' => 'Final',
+                'EC' => '5',
+                'grade' => '8.5'
             ]
         );
 
-        $faq = new Faq();
-        $faq->id = 1;
-        $faq->question = 'Test Question';
-        $faq->answer = 'Test Answer';
+        $dashboard = new Dashboard();
+        $dashboard->id = 1;
 
         $expectedResponse = $this->createMock(Response::class);
 
-        $this->faqRepository
+        $this->dashboardRepository
             ->expects($this->once())
             ->method('insert')
             ->with(
-                $this->callback(function ($faq) {
-                    return $faq->question === 'Test Question'
-                        && $faq->answer === 'Test Answer';
+                $this->callback(function ($dashboard) {
+                    return $dashboard->semester === 1
+                        && $dashboard->course === 'Programming'
+                        && $dashboard->exam === 'Final'
+                        && $dashboard->EC === 5.0
+                        && $dashboard->grade === '8.5';
                 })
             )
-            ->willReturn($faq);
+            ->willReturn($dashboard);
 
         $this->responseFactory
             ->expects($this->once())
             ->method('redirect')
-            ->with('/faq')
+            ->with('/dashboard')
             ->willReturn($expectedResponse);
 
         $response = $this->controller->store($request);
@@ -153,18 +173,18 @@ class FaqControllerTest extends TestCase
         $this->assertSame($expectedResponse, $response);
     }
 
-    public function testShowReturnsNotFoundWhenFaqDoesNotExist(): void
+    public function testShowReturnsNotFoundWhenDashboardDoesNotExist(): void
     {
         $request = new Request(
             'GET',
-            '/faq/99',
+            '/dashboard/99',
             [],
             ['id' => '99']
         );
 
         $expectedResponse = $this->createMock(Response::class);
 
-        $this->faqRepository
+        $this->dashboardRepository
             ->expects($this->once())
             ->method('find')
             ->with(99)
@@ -180,27 +200,25 @@ class FaqControllerTest extends TestCase
         $this->assertSame($expectedResponse, $response);
     }
 
-    public function testShowReturnsFaqView(): void
+    public function testShowReturnsViewWhenDashboardExists(): void
     {
         $request = new Request(
             'GET',
-            '/faq/1',
+            '/dashboard/1',
             [],
             ['id' => '1']
         );
 
-        $faq = new Faq();
-        $faq->id = 1;
-        $faq->question = 'Question';
-        $faq->answer = 'Answer';
+        $dashboard = new Dashboard();
+        $dashboard->id = 1;
 
         $expectedResponse = $this->createMock(Response::class);
 
-        $this->faqRepository
+        $this->dashboardRepository
             ->expects($this->once())
             ->method('find')
             ->with(1)
-            ->willReturn($faq);
+            ->willReturn($dashboard);
 
         $this->responseFactory
             ->expects($this->once())
@@ -212,19 +230,21 @@ class FaqControllerTest extends TestCase
         $this->assertSame($expectedResponse, $response);
     }
 
-    public function testUpdateReturnsNotFoundWhenFaqDoesNotExist(): void
+    public function testUpdateReturnsNotFoundWhenDashboardDoesNotExist(): void
     {
         $request = new Request(
             'POST',
-            '/faq/update',
+            '/dashboard/update',
             [],
             ['id' => '99']
         );
 
         $expectedResponse = $this->createMock(Response::class);
 
-        $this->faqRepository
+        $this->dashboardRepository
+            ->expects($this->once())
             ->method('find')
+            ->with(99)
             ->willReturn(null);
 
         $this->responseFactory
@@ -237,19 +257,21 @@ class FaqControllerTest extends TestCase
         $this->assertSame($expectedResponse, $response);
     }
 
-    public function testDeleteReturnsNotFoundWhenFaqDoesNotExist(): void
+    public function testDeleteReturnsNotFoundWhenDashboardDoesNotExist(): void
     {
         $request = new Request(
             'POST',
-            '/faq/delete',
+            '/dashboard/delete',
             [],
             ['id' => '99']
         );
 
         $expectedResponse = $this->createMock(Response::class);
 
-        $this->faqRepository
+        $this->dashboardRepository
+            ->expects($this->once())
             ->method('find')
+            ->with(99)
             ->willReturn(null);
 
         $this->responseFactory

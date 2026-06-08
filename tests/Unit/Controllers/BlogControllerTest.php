@@ -1,10 +1,10 @@
 <?php
 
-namespace Controllers;
+namespace Unit\Controllers;
 
-use App\Controllers\DashboardController;
-use App\Models\Dashboard;
-use App\Repositories\DashboardRepositoryInterface;
+use App\Controllers\BlogController;
+use App\Models\Blog;
+use App\Repositories\BlogRepositoryInterface;
 use Framework\Request;
 use Framework\Response;
 use Framework\ResponseFactory;
@@ -13,71 +13,52 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
 #[AllowMockObjectsWithoutExpectations]
-class DashboardControllerTest extends TestCase
+class BlogControllerTest extends TestCase
 {
-    private DashboardRepositoryInterface&MockObject $dashboardRepository;
+    private BlogRepositoryInterface&MockObject $blogRepository;
     private ResponseFactory&MockObject $responseFactory;
 
-    private DashboardController $controller;
+    private BlogController $controller;
 
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->dashboardRepository = $this->createMock(DashboardRepositoryInterface::class);
+        $this->blogRepository = $this->createMock(BlogRepositoryInterface::class);
         $this->responseFactory = $this->createMock(ResponseFactory::class);
 
-        $this->controller = new DashboardController(
+        $this->controller = new BlogController(
             $this->responseFactory,
-            $this->dashboardRepository
+            $this->blogRepository
         );
     }
 
-    public function testDashboardReturnsViewWithData(): void
+    public function testBlogReturnsViewWithBlogs(): void
     {
-        $request = new Request('GET', '/dashboard', [], []);
+        $request = new Request('GET', '/blog', [], []);
 
-        $dashboards = [new Dashboard(), new Dashboard()];
+        $blogs = [new Blog(), new Blog()];
+
         $expectedResponse = $this->createMock(Response::class);
 
-        $this->dashboardRepository
+        $this->blogRepository
             ->expects($this->once())
             ->method('all')
-            ->willReturn($dashboards);
-
-        $this->dashboardRepository
-            ->expects($this->once())
-            ->method('countCourses')
-            ->willReturn(10);
-
-        $this->dashboardRepository
-            ->expects($this->once())
-            ->method('achievedEC')
-            ->willReturn(45.0);
-
-        $this->dashboardRepository
-            ->expects($this->once())
-            ->method('totalCredits')
-            ->willReturn(60.0);
-
-        $this->dashboardRepository
-            ->expects($this->once())
-            ->method('totalSemesters')
-            ->willReturn(2);
+            ->willReturn($blogs);
 
         $this->responseFactory
             ->expects($this->once())
             ->method('view')
             ->willReturn($expectedResponse);
 
-        $response = $this->controller->dashboard($request);
+        $response = $this->controller->blog($request);
 
         $this->assertSame($expectedResponse, $response);
     }
 
-    public function testCreateReturnsView(): void
+    public function testCreateReturnsCreateView(): void
     {
-        $request = new Request('GET', '/dashboard/create', [], []);
+        $request = new Request('GET', '/blog/create', [], []);
 
         $expectedResponse = $this->createMock(Response::class);
 
@@ -85,7 +66,7 @@ class DashboardControllerTest extends TestCase
             ->expects($this->once())
             ->method('view')
             ->with(
-                '/dashboard/create.html.twig',
+                '/blog/create.html.twig',
                 $this->isArray()
             )
             ->willReturn($expectedResponse);
@@ -99,14 +80,14 @@ class DashboardControllerTest extends TestCase
     {
         $request = new Request(
             'POST',
-            '/dashboard',
+            '/blog',
             [],
             [
-                'semester' => '0',
-                'course' => '',
-                'exam' => '',
-                'EC' => '0',
-                'grade' => ''
+                'title' => '',
+                'description' => '',
+                'image' => '',
+                'category' => '',
+                'publish_date' => ''
             ]
         );
 
@@ -116,7 +97,7 @@ class DashboardControllerTest extends TestCase
             ->expects($this->once())
             ->method('view')
             ->with(
-                'dashboard/create.html.twig',
+                'blog/create.html.twig',
                 $this->callback(function ($data) {
                     return isset($data['errors']);
                 })
@@ -128,44 +109,44 @@ class DashboardControllerTest extends TestCase
         $this->assertSame($expectedResponse, $response);
     }
 
-    public function testStoreCreatesDashboardAndRedirects(): void
+    public function testStoreCreatesBlogAndRedirects(): void
     {
         $request = new Request(
             'POST',
-            '/dashboard',
+            '/blog',
             [],
             [
-                'semester' => '1',
-                'course' => 'Programming',
-                'exam' => 'Final',
-                'EC' => '5',
-                'grade' => '8.5'
+                'title' => 'My Blog',
+                'description' => 'Blog Description',
+                'image' => 'image.jpg',
+                'category' => 'Tech',
+                'publish_date' => '2026-06-01'
             ]
         );
 
-        $dashboard = new Dashboard();
-        $dashboard->id = 1;
+        $blog = new Blog();
+        $blog->id = 1;
 
         $expectedResponse = $this->createMock(Response::class);
 
-        $this->dashboardRepository
+        $this->blogRepository
             ->expects($this->once())
             ->method('insert')
             ->with(
-                $this->callback(function ($dashboard) {
-                    return $dashboard->semester === 1
-                        && $dashboard->course === 'Programming'
-                        && $dashboard->exam === 'Final'
-                        && $dashboard->EC === 5.0
-                        && $dashboard->grade === '8.5';
+                $this->callback(function ($blog) {
+                    return $blog->title === 'My Blog'
+                        && $blog->description === 'Blog Description'
+                        && $blog->image === 'image.jpg'
+                        && $blog->category === 'Tech'
+                        && $blog->publish_date === '2026-06-01';
                 })
             )
-            ->willReturn($dashboard);
+            ->willReturn($blog);
 
         $this->responseFactory
             ->expects($this->once())
             ->method('redirect')
-            ->with('/dashboard')
+            ->with('/blog')
             ->willReturn($expectedResponse);
 
         $response = $this->controller->store($request);
@@ -173,18 +154,18 @@ class DashboardControllerTest extends TestCase
         $this->assertSame($expectedResponse, $response);
     }
 
-    public function testShowReturnsNotFoundWhenDashboardDoesNotExist(): void
+    public function testShowReturnsNotFoundWhenBlogDoesNotExist(): void
     {
         $request = new Request(
             'GET',
-            '/dashboard/99',
+            '/blog/99',
             [],
             ['id' => '99']
         );
 
         $expectedResponse = $this->createMock(Response::class);
 
-        $this->dashboardRepository
+        $this->blogRepository
             ->expects($this->once())
             ->method('find')
             ->with(99)
@@ -200,25 +181,25 @@ class DashboardControllerTest extends TestCase
         $this->assertSame($expectedResponse, $response);
     }
 
-    public function testShowReturnsViewWhenDashboardExists(): void
+    public function testShowReturnsViewWhenBlogExists(): void
     {
         $request = new Request(
             'GET',
-            '/dashboard/1',
+            '/blog/1',
             [],
             ['id' => '1']
         );
 
-        $dashboard = new Dashboard();
-        $dashboard->id = 1;
+        $blog = new Blog();
+        $blog->id = 1;
 
         $expectedResponse = $this->createMock(Response::class);
 
-        $this->dashboardRepository
+        $this->blogRepository
             ->expects($this->once())
             ->method('find')
             ->with(1)
-            ->willReturn($dashboard);
+            ->willReturn($blog);
 
         $this->responseFactory
             ->expects($this->once())
@@ -230,18 +211,18 @@ class DashboardControllerTest extends TestCase
         $this->assertSame($expectedResponse, $response);
     }
 
-    public function testUpdateReturnsNotFoundWhenDashboardDoesNotExist(): void
+    public function testUpdateReturnsNotFoundWhenBlogDoesNotExist(): void
     {
         $request = new Request(
             'POST',
-            '/dashboard/update',
+            '/blog/update',
             [],
             ['id' => '99']
         );
 
         $expectedResponse = $this->createMock(Response::class);
 
-        $this->dashboardRepository
+        $this->blogRepository
             ->expects($this->once())
             ->method('find')
             ->with(99)
@@ -257,18 +238,18 @@ class DashboardControllerTest extends TestCase
         $this->assertSame($expectedResponse, $response);
     }
 
-    public function testDeleteReturnsNotFoundWhenDashboardDoesNotExist(): void
+    public function testDeleteReturnsNotFoundWhenBlogDoesNotExist(): void
     {
         $request = new Request(
             'POST',
-            '/dashboard/delete',
+            '/blog/delete',
             [],
             ['id' => '99']
         );
 
         $expectedResponse = $this->createMock(Response::class);
 
-        $this->dashboardRepository
+        $this->blogRepository
             ->expects($this->once())
             ->method('find')
             ->with(99)
@@ -282,5 +263,54 @@ class DashboardControllerTest extends TestCase
         $response = $this->controller->delete($request);
 
         $this->assertSame($expectedResponse, $response);
+    }
+
+    public function testBlogPostReturnsViewWithBlogs(): void
+    {
+        $request = new Request(
+            'GET',
+            '/blogpost',
+            [],
+            []
+        );
+
+        $blogs = [new Blog(), new Blog()];
+
+        $expectedResponse = $this->createMock(Response::class);
+
+        $this->blogRepository
+            ->expects($this->once())
+            ->method('all')
+            ->willReturn($blogs);
+
+        $this->responseFactory
+            ->expects($this->once())
+            ->method('view')
+            ->with(
+                '/blog/blogpost.html.twig',
+                $this->callback(function ($data) use ($blogs) {
+                    return $data['blogs'] === $blogs;
+                })
+            )
+            ->willReturn($expectedResponse);
+
+        $response = $this->controller->blogpost($request);
+
+        $this->assertSame($expectedResponse, $response);
+    }
+
+    public function testStoreReturnsValidationError(): void
+    {
+        $request = $this->createMock(Request::class);
+        $request->method('get')->willReturn('');
+
+        $request->session = $this->createMock(\Framework\Session::class);
+
+        $this->responseFactory
+            ->expects($this->once())
+            ->method('view')
+            ->willReturn($this->createMock(Response::class));
+
+        $this->controller->store($request);
     }
 }

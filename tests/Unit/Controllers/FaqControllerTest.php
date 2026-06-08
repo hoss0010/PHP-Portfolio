@@ -1,10 +1,10 @@
 <?php
 
-namespace Controllers;
+namespace Unit\Controllers;
 
-use App\Controllers\BlogController;
-use App\Models\Blog;
-use App\Repositories\BlogRepositoryInterface;
+use App\Controllers\FaqController;
+use App\Models\Faq;
+use App\Repositories\FaqRepositoryInterface;
 use Framework\Request;
 use Framework\Response;
 use Framework\ResponseFactory;
@@ -13,52 +13,58 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
 #[AllowMockObjectsWithoutExpectations]
-class BlogControllerTest extends TestCase
+class FaqControllerTest extends TestCase
 {
-    private BlogRepositoryInterface&MockObject $blogRepository;
+    private FaqRepositoryInterface&MockObject $faqRepository;
     private ResponseFactory&MockObject $responseFactory;
 
-    private BlogController $controller;
+    private FaqController $controller;
 
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->blogRepository = $this->createMock(BlogRepositoryInterface::class);
+        $this->faqRepository = $this->createMock(FaqRepositoryInterface::class);
         $this->responseFactory = $this->createMock(ResponseFactory::class);
 
-        $this->controller = new BlogController(
+        $this->controller = new FaqController(
             $this->responseFactory,
-            $this->blogRepository
+            $this->faqRepository
         );
     }
 
-    public function testBlogReturnsViewWithBlogs(): void
+    public function testFaqReturnsViewWithAllFaqs(): void
     {
-        $request = new Request('GET', '/blog', [], []);
+        $request = new Request('GET', '/faq', [], []);
 
-        $blogs = [new Blog(), new Blog()];
+        $faqs = [new Faq(), new Faq()];
 
         $expectedResponse = $this->createMock(Response::class);
 
-        $this->blogRepository
+        $this->faqRepository
             ->expects($this->once())
             ->method('all')
-            ->willReturn($blogs);
+            ->willReturn($faqs);
 
         $this->responseFactory
             ->expects($this->once())
             ->method('view')
+            ->with(
+                '/faq/faq.html.twig',
+                $this->callback(function ($data) use ($faqs) {
+                    return $data['faq'] === $faqs;
+                })
+            )
             ->willReturn($expectedResponse);
 
-        $response = $this->controller->blog($request);
+        $response = $this->controller->faq($request);
 
         $this->assertSame($expectedResponse, $response);
     }
 
     public function testCreateReturnsCreateView(): void
     {
-        $request = new Request('GET', '/blog/create', [], []);
+        $request = new Request('GET', '/faq/create', [], []);
 
         $expectedResponse = $this->createMock(Response::class);
 
@@ -66,7 +72,7 @@ class BlogControllerTest extends TestCase
             ->expects($this->once())
             ->method('view')
             ->with(
-                '/blog/create.html.twig',
+                '/faq/create.html.twig',
                 $this->isArray()
             )
             ->willReturn($expectedResponse);
@@ -76,18 +82,15 @@ class BlogControllerTest extends TestCase
         $this->assertSame($expectedResponse, $response);
     }
 
-    public function testStoreReturnsValidationErrors(): void
+    public function testStoreReturnsErrorsWhenQuestionMissing(): void
     {
         $request = new Request(
             'POST',
-            '/blog',
+            '/faq',
             [],
             [
-                'title' => '',
-                'description' => '',
-                'image' => '',
-                'category' => '',
-                'publish_date' => ''
+                'question' => '',
+                'answer' => 'Test Answer'
             ]
         );
 
@@ -97,9 +100,9 @@ class BlogControllerTest extends TestCase
             ->expects($this->once())
             ->method('view')
             ->with(
-                'blog/create.html.twig',
+                'faq/create.html.twig',
                 $this->callback(function ($data) {
-                    return isset($data['errors']);
+                    return isset($data['errors']['question']);
                 })
             )
             ->willReturn($expectedResponse);
@@ -109,44 +112,40 @@ class BlogControllerTest extends TestCase
         $this->assertSame($expectedResponse, $response);
     }
 
-    public function testStoreCreatesBlogAndRedirects(): void
+    public function testStoreCreatesFaqAndRedirects(): void
     {
         $request = new Request(
             'POST',
-            '/blog',
+            '/faq',
             [],
             [
-                'title' => 'My Blog',
-                'description' => 'Blog Description',
-                'image' => 'image.jpg',
-                'category' => 'Tech',
-                'publish_date' => '2026-06-01'
+                'question' => 'Test Question',
+                'answer' => 'Test Answer'
             ]
         );
 
-        $blog = new Blog();
-        $blog->id = 1;
+        $faq = new Faq();
+        $faq->id = 1;
+        $faq->question = 'Test Question';
+        $faq->answer = 'Test Answer';
 
         $expectedResponse = $this->createMock(Response::class);
 
-        $this->blogRepository
+        $this->faqRepository
             ->expects($this->once())
             ->method('insert')
             ->with(
-                $this->callback(function ($blog) {
-                    return $blog->title === 'My Blog'
-                        && $blog->description === 'Blog Description'
-                        && $blog->image === 'image.jpg'
-                        && $blog->category === 'Tech'
-                        && $blog->publish_date === '2026-06-01';
+                $this->callback(function ($faq) {
+                    return $faq->question === 'Test Question'
+                        && $faq->answer === 'Test Answer';
                 })
             )
-            ->willReturn($blog);
+            ->willReturn($faq);
 
         $this->responseFactory
             ->expects($this->once())
             ->method('redirect')
-            ->with('/blog')
+            ->with('/faq')
             ->willReturn($expectedResponse);
 
         $response = $this->controller->store($request);
@@ -154,18 +153,18 @@ class BlogControllerTest extends TestCase
         $this->assertSame($expectedResponse, $response);
     }
 
-    public function testShowReturnsNotFoundWhenBlogDoesNotExist(): void
+    public function testShowReturnsNotFoundWhenFaqDoesNotExist(): void
     {
         $request = new Request(
             'GET',
-            '/blog/99',
+            '/faq/99',
             [],
             ['id' => '99']
         );
 
         $expectedResponse = $this->createMock(Response::class);
 
-        $this->blogRepository
+        $this->faqRepository
             ->expects($this->once())
             ->method('find')
             ->with(99)
@@ -181,25 +180,27 @@ class BlogControllerTest extends TestCase
         $this->assertSame($expectedResponse, $response);
     }
 
-    public function testShowReturnsViewWhenBlogExists(): void
+    public function testShowReturnsFaqView(): void
     {
         $request = new Request(
             'GET',
-            '/blog/1',
+            '/faq/1',
             [],
             ['id' => '1']
         );
 
-        $blog = new Blog();
-        $blog->id = 1;
+        $faq = new Faq();
+        $faq->id = 1;
+        $faq->question = 'Question';
+        $faq->answer = 'Answer';
 
         $expectedResponse = $this->createMock(Response::class);
 
-        $this->blogRepository
+        $this->faqRepository
             ->expects($this->once())
             ->method('find')
             ->with(1)
-            ->willReturn($blog);
+            ->willReturn($faq);
 
         $this->responseFactory
             ->expects($this->once())
@@ -211,21 +212,19 @@ class BlogControllerTest extends TestCase
         $this->assertSame($expectedResponse, $response);
     }
 
-    public function testUpdateReturnsNotFoundWhenBlogDoesNotExist(): void
+    public function testUpdateReturnsNotFoundWhenFaqDoesNotExist(): void
     {
         $request = new Request(
             'POST',
-            '/blog/update',
+            '/faq/update',
             [],
             ['id' => '99']
         );
 
         $expectedResponse = $this->createMock(Response::class);
 
-        $this->blogRepository
-            ->expects($this->once())
+        $this->faqRepository
             ->method('find')
-            ->with(99)
             ->willReturn(null);
 
         $this->responseFactory
@@ -238,21 +237,19 @@ class BlogControllerTest extends TestCase
         $this->assertSame($expectedResponse, $response);
     }
 
-    public function testDeleteReturnsNotFoundWhenBlogDoesNotExist(): void
+    public function testDeleteReturnsNotFoundWhenFaqDoesNotExist(): void
     {
         $request = new Request(
             'POST',
-            '/blog/delete',
+            '/faq/delete',
             [],
             ['id' => '99']
         );
 
         $expectedResponse = $this->createMock(Response::class);
 
-        $this->blogRepository
-            ->expects($this->once())
+        $this->faqRepository
             ->method('find')
-            ->with(99)
             ->willReturn(null);
 
         $this->responseFactory
@@ -263,54 +260,5 @@ class BlogControllerTest extends TestCase
         $response = $this->controller->delete($request);
 
         $this->assertSame($expectedResponse, $response);
-    }
-
-    public function testBlogPostReturnsViewWithBlogs(): void
-    {
-        $request = new Request(
-            'GET',
-            '/blogpost',
-            [],
-            []
-        );
-
-        $blogs = [new Blog(), new Blog()];
-
-        $expectedResponse = $this->createMock(Response::class);
-
-        $this->blogRepository
-            ->expects($this->once())
-            ->method('all')
-            ->willReturn($blogs);
-
-        $this->responseFactory
-            ->expects($this->once())
-            ->method('view')
-            ->with(
-                '/blog/blogpost.html.twig',
-                $this->callback(function ($data) use ($blogs) {
-                    return $data['blogs'] === $blogs;
-                })
-            )
-            ->willReturn($expectedResponse);
-
-        $response = $this->controller->blogpost($request);
-
-        $this->assertSame($expectedResponse, $response);
-    }
-
-    public function testStoreReturnsValidationError(): void
-    {
-        $request = $this->createMock(Request::class);
-        $request->method('get')->willReturn('');
-
-        $request->session = $this->createMock(\Framework\Session::class);
-
-        $this->responseFactory
-            ->expects($this->once())
-            ->method('view')
-            ->willReturn($this->createMock(Response::class));
-
-        $this->controller->store($request);
     }
 }

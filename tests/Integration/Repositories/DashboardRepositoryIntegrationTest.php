@@ -1,6 +1,6 @@
 <?php
 
-namespace Repositories;
+namespace Integration\Repositories;
 
 use App\Models\Dashboard;
 use App\Repositories\DashboardRepository;
@@ -9,16 +9,15 @@ use PHPUnit\Framework\TestCase;
 
 class DashboardRepositoryIntegrationTest extends TestCase
 {
-    private Database $database;
     private DashboardRepository $repository;
 
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->database = new Database(':memory:');
+        $database = new Database(':memory:');
 
-        $this->database->run("
+        $database->run("
             CREATE TABLE dashboard (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 semester INTEGER NOT NULL,
@@ -30,7 +29,7 @@ class DashboardRepositoryIntegrationTest extends TestCase
         ");
 
         $this->repository = new DashboardRepository(
-            $this->database
+            $database
         );
     }
 

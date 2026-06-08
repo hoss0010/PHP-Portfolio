@@ -1,14 +1,14 @@
 <?php
 
-namespace Repositories;
+namespace Unit\Repositories;
 
 use App\Models\Blog;
 use App\Repositories\BlogRepository;
 use Framework\Database;
 use PDOStatement;
-use PHPUnit\Framework\TestCase;
-use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
+use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\TestCase;
 
 #[AllowMockObjectsWithoutExpectations]
 class BlogRepositoryTest extends TestCase

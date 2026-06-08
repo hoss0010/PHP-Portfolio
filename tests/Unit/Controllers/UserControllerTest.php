@@ -1,6 +1,6 @@
 <?php
 
-namespace Controllers;
+namespace Unit\Controllers;
 
 use App\Controllers\UserController;
 use App\Models\User;
@@ -294,6 +294,145 @@ class UserControllerTest extends TestCase
         $response = $this->controller->loginAsGuest($request);
 
         // Assert
+        $this->assertSame($expectedResponse, $response);
+    }
+    public function testRegisterFormReturnsView(): void
+    {
+        $request = $this->createMock(Request::class);
+
+        $expectedResponse = $this->createMock(Response::class);
+
+        $this->responseFactory
+            ->expects($this->once())
+            ->method('view')
+            ->with('register.html.twig')
+            ->willReturn($expectedResponse);
+
+        $response = $this->controller->registerForm($request);
+
+        $this->assertSame($expectedResponse, $response);
+    }
+    public function testRegisterReturnsErrorsWhenFieldsMissing(): void
+    {
+        $request = new Request(
+            'POST',
+            '/register',
+            [],
+            [
+                'firstname' => '',
+                'lastname' => '',
+                'username' => '',
+                'email' => '',
+                'password' => '',
+                'confirmpassword' => ''
+            ]
+        );
+
+        $expectedResponse = $this->createMock(Response::class);
+
+        $this->responseFactory
+            ->expects($this->once())
+            ->method('view')
+            ->with(
+                'register.html.twig',
+                $this->callback(function ($data) {
+                    return isset($data['errors'])
+                        && isset($data['user']);
+                })
+            )
+            ->willReturn($expectedResponse);
+
+        $response = $this->controller->register($request);
+
+        $this->assertSame($expectedResponse, $response);
+    }
+    public function testRegisterReturnsErrorWhenEmailExists(): void
+    {
+        $request = new Request(
+            'POST',
+            '/register',
+            [],
+            [
+                'firstname' => 'John',
+                'lastname' => 'Doe',
+                'username' => 'johndoe',
+                'email' => 'john@test.com',
+                'password' => 'Password123!',
+                'confirmpassword' => 'Password123!'
+            ]
+        );
+
+        $this->userRepository
+            ->expects($this->once())
+            ->method('findByEmail')
+            ->willReturn(new User());
+
+        $this->userRepository
+            ->expects($this->once())
+            ->method('findByUsername')
+            ->willReturn(null);
+
+        $expectedResponse = $this->createMock(Response::class);
+
+        $this->responseFactory
+            ->expects($this->once())
+            ->method('view')
+            ->with(
+                'register.html.twig',
+                $this->callback(function ($data) {
+                    return isset($data['errors']['email']);
+                })
+            )
+            ->willReturn($expectedResponse);
+
+        $response = $this->controller->register($request);
+
+        $this->assertSame($expectedResponse, $response);
+    }
+    public function testRegisterCreatesUserAndRedirects(): void
+    {
+        $request = new Request(
+            'POST',
+            '/register',
+            [],
+            [
+                'firstname' => 'John',
+                'lastname' => 'Doe',
+                'username' => 'johndoe',
+                'email' => 'john@test.com',
+                'password' => 'Password123!',
+                'confirmpassword' => 'Password123!'
+            ]
+        );
+
+        $this->userRepository
+            ->expects($this->once())
+            ->method('findByEmail')
+            ->willReturn(null);
+
+        $this->userRepository
+            ->expects($this->once())
+            ->method('findByUsername')
+            ->willReturn(null);
+
+        $this->userRepository
+            ->expects($this->once())
+            ->method('store')
+            ->with($this->callback(function ($user) {
+                return $user->email === 'john@test.com'
+                    && $user->username === 'johndoe';
+            }));
+
+        $expectedResponse = $this->createMock(Response::class);
+
+        $this->responseFactory
+            ->expects($this->once())
+            ->method('redirect')
+            ->with('/login')
+            ->willReturn($expectedResponse);
+
+        $response = $this->controller->register($request);
+
         $this->assertSame($expectedResponse, $response);
     }
 }
