@@ -76,7 +76,12 @@ class UserRepository implements UserRepositoryInterface
             ]
         );
     }
-    private function fromDbRow($row): User
+
+    /**
+     * @param mixed $row
+     * @return User
+     */
+    private function fromDbRow(mixed $row): User
     {
 
         $user = new User();

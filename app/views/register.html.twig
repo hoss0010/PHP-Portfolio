@@ -1,6 +1,6 @@
 {% extends "partials/base.html.twig" %}
 
-{% block title %}Portfolio Website | Rgister{% endblock %}
+{% block title %}Portfolio Website | Register{% endblock %}
 
 {% block stylesheet %}
     <link rel="stylesheet" href="/css/register.css">
@@ -23,24 +23,25 @@
 
                 <div class="form-group">
                     <label for="firstname">First Name</label>
-                    <input type="text" name="firstname" id="firstname" placeholder="Enter your First Name" >
+                    <input type="text" name="firstname" id="firstname" value="{{ user.firstname }}" placeholder="Enter your First Name" >
                     {% if errors.firstname %}<div class="invalid-feedback d-block">{{ errors.firstname }}</div>{% endif %}
                 </div>
 
                 <div class="form-group">
                     <label for="lastname">Last Name</label>
-                    <input type="text" name="lastname" id="lastname" placeholder="Enter your Last Name" >
+                    <input type="text" name="lastname" id="lastname" value="{{ user.lastname }}" placeholder="Enter your Last Name" >
                     {% if errors.lastname %}<div class="invalid-feedback d-block">{{ errors.lastname }}</div>{% endif %}
                 </div>
 
                 <div class="form-group">
                     <label for="username">Username</label>
-                    <input type="text" name="username" id="username" placeholder="Enter your username" >
+                    <input type="text" name="username" id="username" value="{{ user.username }}" placeholder="Enter your username" >
+                    {% if errors.username %}<div class="invalid-feedback d-block">{{ errors.username }}</div>{% endif %}
                 </div>
 
                 <div class="form-group">
-                    <label for="identifier">Email</label>
-                    <input type="email" name="email" id="identifier" placeholder="name@example.com" >
+                    <label for="email">Email</label>
+                    <input type="email" name="email" id="email" value="{{ user.email }}" placeholder="name@example.com" >
                     {% if errors.email %}<div class="invalid-feedback d-block">{{ errors.email }}</div>{% endif %}
                 </div>
 

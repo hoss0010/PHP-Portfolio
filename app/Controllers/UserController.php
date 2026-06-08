@@ -126,9 +126,31 @@ class UserController
 
         if ($password === '') {
             $errors['password'] = 'Password is required.';
+        } else {
+            if (strlen($password) < 8) {
+                $errors['password'] = 'Password must be at least 8 characters.';
+            }
+
+            if (!preg_match('/[A-Z]/', $password)) {
+                $errors['password'] = 'Password must contain at least one uppercase letter.';
+            }
+
+            if (!preg_match('/[a-z]/', $password)) {
+                $errors['password'] = 'Password must contain at least one lowercase letter.';
+            }
+
+            if (!preg_match('/[0-9]/', $password)) {
+                $errors['password'] = 'Password must contain at least one number.';
+            }
+
+            if (!preg_match('/[^a-zA-Z0-9]/', $password)) {
+                $errors['password'] = 'Password must contain at least one special character.';
+            }
         }
 
-        if ($password !== $confirmPassword) {
+        if ($confirmPassword === '') {
+            $errors['confirmpassword'] = 'Please confirm your password.';
+        } elseif ($password !== $confirmPassword) {
             $errors['confirmpassword'] = 'Passwords do not match.';
         }
 
@@ -143,7 +165,7 @@ class UserController
         if (!empty($errors)) {
             return $this->responseFactory->view('register.html.twig', [
                 'errors' => $errors,
-                'old' => [
+                'user' => [
                     'firstname' => $firstname,
                     'lastname' => $lastname,
                     'username' => $username,
