@@ -30,6 +30,7 @@
                     <label for="answer" class="col-sm-2 col-form-label">Answer</label>
                     <div class="col-sm-10">
                         <textarea type="text" name="answer" id="answer" class="form-control" rows="4" placeholder="Enter your answer" required></textarea>
+                        {% if errors.answer %}<div class="invalid-feedback d-block">{{ errors.answer }}</div>{% endif %}
                     </div>
                 </div>
                 <div class="row">

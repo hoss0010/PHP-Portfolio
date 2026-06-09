@@ -48,6 +48,10 @@ class FaqController
             $errors['question'] = "Question is required.";
             $question = null;
         }
+        if ($answer === null || trim($answer) === '') {
+            $errors['answer'] = "Answer is required.";
+            $question = null;
+        }
 
         $faq = new Faq();
         $faq->question = $question;
