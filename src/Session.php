@@ -30,7 +30,6 @@ class Session
     {
         $_SESSION[$key] = $data;
     }
-
     /**
      * @param string $key
      * @return array<string, mixed>|null
